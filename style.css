@@ -144,3 +144,19 @@ dialog .close{min-width:44px;min-height:44px}
 
 .actions .rideCopy,.external .rideCopy{margin:0;background:transparent;font:inherit;font-weight:600;font-size:.96rem;white-space:nowrap;cursor:pointer}
 .external:has(.rideCopy){flex-wrap:wrap}
+
+#quizEgypt .qPlayers{display:flex;gap:10px;margin:18px 0}
+#quizEgypt button{border:1px solid #96b5ae;border-radius:13px;min-height:48px;padding:12px 14px;background:white;color:var(--ink);font:inherit;line-height:1.35}
+#quizEgypt .qPlayers button{flex:1;font-weight:650}
+#quizEgypt button[aria-pressed=true],#quizEgypt .qNext{background:var(--sea);color:white;font-weight:650}
+#quizEgypt .qBody{padding:4px 0 14px}
+#quizEgypt .qBody h2{font-size:1.15rem;line-height:1.4;margin:12px 0 16px;scroll-margin-top:24px}
+#quizEgypt .qChoice{width:100%;display:flex;align-items:center;text-align:left;gap:12px;margin:8px 0;opacity:1;-webkit-text-fill-color:currentColor}
+#quizEgypt .qChoice strong{display:block;font-size:.92em}
+#quizEgypt .qYes{background:#e2f5e9;border-color:#1a7054;color:#125436}
+#quizEgypt .qNo{background:#fff0eb;border-color:#a74329;color:#87341b}
+#quizEgypt .qNext{width:100%;margin-top:12px}
+#quizEgypt .qFeedback{margin-top:16px;padding:14px;background:#e8f3f0;border-radius:14px}
+#quizEgypt .qFeedback p{margin:6px 0 0}
+#quizEgypt progress{width:100%;accent-color:var(--sea);display:block;height:10px;margin-top:8px}
+#quizEgypt summary{font-size:1.12rem}
