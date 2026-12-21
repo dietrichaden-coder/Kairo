@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),icon=(k,w=22)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[k]}</svg>`,symbols='Smartphone Wifi Car CarFront TrainFront Map Landmark Sparkles LifeBuoy ListChecks Link'.split(' '), main=$('main'),modal=$('dialog'),inside=$('#inside'),coords=chapters.map(c=>parseInt(c[1])),group=n=>[38,39,40,41,42].includes(Number(n))?6:coords.findLastIndex(i=>n>=i)
+const $=s=>document.querySelector(s),icon=(k,w=22)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[k]}</svg>`,symbols='Smartphone Wifi Car CarFront TrainFront Map Landmark Sparkles LifeBuoy ListChecks Link'.split(' '), main=$('main'),modal=$('dialog'),inside=$('#inside'),coords=chapters.map(c=>parseInt(c[1])),group=n=>[38,39,40,41,42,43].includes(Number(n))?6:coords.findLastIndex(i=>n>=i)
 let state={saved:[],done:[],big:false}
 try{Object.assign(state,JSON.parse(localStorage.kairo2027||'{}'))}catch{}
 function save(){try{localStorage.kairo2027=JSON.stringify(state)}catch{$('#status')?.replaceChildren('Speichern nur für diese Sitzung möglich')}}
@@ -98,13 +98,13 @@ const goals={
 '14-1':'Den Fahrpreis vor der Buchung sehen.','14-3':'Einen eigenen Fahrpreis vorschlagen.','14-5':'Weitere Fahrtangebote finden.',
 15:'Start, Ziel und die passende Linie finden.',17:'Verbindungen in Kairo und für Ausflüge finden.',
 18:'Hotel und Museum als Favoriten sichern.',19:'Zu Fuß, mit dem Auto oder dem Nahverkehr ans Ziel kommen.',20:'Den Stadtplan von Kairo ohne Internet öffnen.',21:'Eine deutsche Frage auf Arabisch zeigen.',22:'Die Kamera auf den arabischen Text richten und die Übersetzung lesen.',23:'Deutsch und Arabisch ohne mobile Daten nutzen.',
-42:'Drei Museen in Kairo und Gizeh mit Tickets und Anfahrt.',41:'Vier koptische Kirchen und sechs Moscheen mit Karte.',40:'Die Narmer-Palette und das Museum am Tahrir-Platz.',39:'Tutanchamun, die Boote des Cheops und Tickets für Gizeh.',38:'Königliche Mumien, Eintrittskarten und Anfahrt nach Fustat.',25:'Restaurants und Ausflüge anhand von Bewertungen vergleichen.',26:'Sprache, Abholung und Treffpunkt vor der Buchung prüfen.',27:'Museen und historische Orte im offiziellen Tourismusportal entdecken.',
+43:'Abendprogramm vom 25. bis 31. Januar 2027.',42:'Drei Museen in Kairo und Gizeh mit Tickets und Anfahrt.',41:'Vier koptische Kirchen und sechs Moscheen mit Karte.',40:'Die Narmer-Palette und das Museum am Tahrir-Platz.',39:'Tutanchamun, die Boote des Cheops und Tickets für Gizeh.',38:'Königliche Mumien, Eintrittskarten und Anfahrt nach Fustat.',25:'Restaurants und Ausflüge anhand von Bewertungen vergleichen.',26:'Sprache, Abholung und Treffpunkt vor der Buchung prüfen.',27:'Museen und historische Orte im offiziellen Tourismusportal entdecken.',
 28:'Fragen per Foto, Stimme oder Text stellen.',29:'Die KI nach sichtbaren Zeichen und ihrer Bedeutung fragen.',30:'Euch vor Ort eine Geschichte erzählen lassen.',31:'Mit Beispielfragen Details entdecken und Funde zeitlich einordnen.',32:'Gespräche führen, den Tag planen und Erinnerungen festhalten.',33:'Der KI einmal eure Interessen nennen und unterwegs weiterfragen.',
 '34-0':'Beträge in Euro umrechnen und Trinkgeld einschätzen.','34-2':'Einen Richtwert für kurze Fahrten finden.','34-4':'Vor der Fahrt oder dem Kauf einen Preis absprechen.','34-6':'Rettungsdienst, Polizei oder Touristenpolizei anrufen.',
 35:'Apps, Tickets, Gepäck und Notfallkontakte vor der Abreise prüfen.',36:'Offizielle Seiten zu Ägypten, Museen und Apps aufrufen.',37:'Direkt zu den Anbietern für Fahrten, Ausflüge und Essen gelangen.'}
 function menuRows(g){
  const n=coords[g]
- if(n===25)return [42,41,27].map(j=>[j,pages[j][0]])
+ if(n===25)return [42,41,43,27].map(j=>[j,pages[j][0]])
  if(n===18)return [[18,"Google Maps"],[21,"Google Übersetzer"]]
  return [14,34].includes(n)?pages[n][1].flatMap(([k,t],i)=>['h','help'].includes(k)?[[n+'-'+i,k==='help'?'Notrufnummern':t]]:[]):sections(g).map(j=>[j,label(j)])
 }
@@ -370,7 +370,39 @@ const museumInfo={38:()=>`<p>Das Museum liegt in Fustat am See Ain El-Sira. Das 
  <div class="actions">${ext('https://egyptianmuseumcairo.eg/ticket-opening-hours/','Öffnungszeiten und Eintrittspreise')}${ext('https://egymonuments.com/locations/details/EgyptianMuseum','Tickets kaufen')}${ext('https://www.google.com/maps/search/?api=1&query=The%20Egyptian%20Museum%20Tahrir%20Square%20Cairo','Google Maps')}${rideBox('The Egyptian Museum, Tahrir Square, Cairo, Egypt')}</div>
  <h2>Ein Tipp für euren Rundgang</h2><p>Fragt am Eingang nach der Narmer-Palette. Schaut euch die Krone des Königs auf beiden Seiten der Steintafel an. Auf der einen Seite trägt er die Krone Oberägyptens, auf der anderen die Unterägyptens. Deshalb wird die Darstellung oft als Hinweis auf die Vereinigung der beiden Landesteile gedeutet.</p>
  <div class="external">${ext('https://egyptianmuseumcairo.eg/artefacts/narmer-palette-collection/','Die Narmer-Palette auf der Museumsseite')}</div>`}
+pages[43]=['Oper, Theater und Konzerte',[]]
+function stageWeek(){
+ const venues=[
+ ['Oper · Großer Saal','Cairo Opera House, Gezira, Zamalek, Cairo, Egypt'],
+ ['Oper · Kleiner Saal','Cairo Opera House, Gezira, Zamalek, Cairo, Egypt'],
+ ['Gomhouria Theatre','El Gomhouria Theatre, Abdeen, Cairo, Egypt'],
+ ['Theatro Arkan · Sheikh Zayed','Theatro Arkan, Arkan Plaza, Sheikh Zayed, Giza, Egypt'],
+ ['Arab Music Institute','Arab Music Institute, Ramses Street, Cairo, Egypt']]
+ const ballet=['Princess of the Nile',0,'Ballett der Cairo Opera Ballet Company. Der Handlung könnt ihr auch ohne Arabischkenntnisse folgen.']
+ const oliver=['Oliver! – Musical',3,'Fabrica spielt die Geschichte von Oliver Twist nach Charles Dickens auf Ägyptisch-Arabisch.','https://www.ticketsmarche.com/event/Oliver_9614']
+ const days=[
+ ['Mi., 27. Januar',[
+ ['Cultural Evening',1,'Kulturabend. Thema und Sprache vorab bei der Oper erfragen. Ein Ticketverkauf ist auf der Programmseite nicht ausgewiesen.','cultural-evening-27-1-2027-2-1',19],oliver]],
+ ['Do., 28. Januar',[[...ballet,'princess-of-the-nile28-1'],['Heritage Arab Music Ensemble',2,'Ein Abend mit traditioneller arabischer Musik. Das Theater liegt außerhalb des Operngeländes.','heritage-arab-music-ensemble-28-1'],oliver]],
+ ['Fr., 29. Januar',[[...ballet,'princess-of-the-nile29-1'],['Harfe und Flöte · bitte prüfen',1,'Kammermusik mit Safaa El Gendi und Amira Hamed. Der Termin war angekündigt, die Detailseite zuletzt nicht erreichbar. Bitte vor der Fahrt bestätigen lassen.','harp-flute-recital-safaa-el-gendi-amira-hamed'],['Arabisches Konzert',2,'Arabische Musik mit Hamam Ibrahim und Nevin Ragab.','arab-29-1-27'],oliver]],
+ ['Sa., 30. Januar',[['Talents Development Center',2,'Konzert der Nachwuchstalente der Kairoer Oper.','talents30-1-27'],oliver]],
+ ['So., 31. Januar',[[...ballet,'princess-of-the-nile31-1'],['Kulthumiat',4,'Arabischer Musikabend im Arab Music Institute an der Ramses Street.','kulthumiat-31-1-2027']]]]
+ const row=([title,id,desc,slug,time=20])=>{
+ const [hall,place]=venues[id]
+ const link=id===3?ext(slug,'Tickets · Datum wählen'):ext(slug.startsWith('harp')?'https://www.cairoopera.org/en/calendar/':'https://www.cairoopera.org/en/calendar/'+slug+'/','Programm')+(time===19?'':ext('https://www.tazkarti.com/','Ticketportal'))
+ return `<details name="show"><summary><small>${time}:00 Uhr · ${hall}</small>${title}</summary><p>${desc}</p><div class="actions">${link}</div><div class="actions">${ext('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place),'Google Maps')}${rideBox(place)}</div></details>`
+ }
+ return `<div class="wrap reading internet">${returnBar('kapitel-6')}<div class="content">
+ <div class="context"><h1>Oper, Theater und Konzerte</h1><button id="mark" onclick="mark(43)"></button></div>
+ <article class="tutorial holy"><p><strong>25.–31. Januar 2027 · Ortszeit Kairo</strong></p><p>Tippt auf eine Vorstellung für Karten und Anfahrt. Im Ticketportal der Oper sucht ihr nach Titel und Datum.</p>
+ <details><summary>Anfahrt aus Gizeh</summary><p>Das Theatro Arkan liegt westlich der Innenstadt. Für die Oper auf der Nilinsel Gezira und die Bühnen im Zentrum prüft am Nachmittag die Fahrzeit in Uber und plant einen Zeitpuffer ein. Kontrolliert vor der Abfahrt den Spielort auf der Karte.</p></details>
+ <p>Für den 25. und 26. Januar liegen hier noch keine bestätigten Termine vor.</p>
+ ${days.map(([day,shows])=>'<h2>'+day+'</h2>'+shows.map(row).join('')).join('')}
+ <p>Stand 21. Dezember 2026. Bitte prüft vor der Buchung Uhrzeit, Saal und freie Plätze.</p></article><footer><p id="status"></p></footer></div></div>`
+}
 function culturePage(n){
+ if(n===43)return stageWeek()
+
  if(n===42){
  const museums=[[38,'Fustat · Königliche Mumien','Nationalmuseum der ägyptischen Zivilisation (NMEC)'],[39,'Gizeh · Tutanchamun','Grand Egyptian Museum (GEM)'],[40,'Tahrir-Platz · Narmer-Palette','Ägyptisches Museum']]
  const row=([id,area,title])=>`<details><summary><small>${area}</small>${title}</summary>${museumInfo[id]()}<div class="actions"><a href="#${id}">Einzelansicht und Merken →</a></div></details>`
@@ -506,7 +538,7 @@ else if(n>=18&&n<=23){
  bookmark(start)
 }
 else if(aiOrder.includes(n)){main.innerHTML=aiLesson(n,jump);bookmark(n)}
-else if(n===42||n===41||n===40||n===39||n===38||(n>=25&&n<=27)){main.innerHTML=culturePage(n);bookmark(n)}
+else if(n===43||n===42||n===41||n===40||n===39||n===38||(n>=25&&n<=27)){main.innerHTML=culturePage(n);bookmark(n)}
 else if(n===15){
  main.innerHTML=transitPage()
 
