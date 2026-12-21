@@ -372,7 +372,7 @@ function stageWeek(){
  }
  return `<div class="wrap reading internet">${returnBar('kapitel-6')}<div class="content">
  <div class="context"><h1>Oper, Theater und Konzerte</h1><button id="mark" onclick="mark(43)"></button></div>
- <article class="tutorial holy"><p><strong>25.–31. Januar 2027 · Ortszeit Kairo</strong></p><p>Tippt auf eine Vorstellung für Karten und Anfahrt. Im Ticketportal der Oper sucht ihr nach Titel und Datum.</p>
+ <article class="tutorial holy"><p><strong>25.–31. Januar 2027 · Ortszeit Kairo</strong></p><p>Das Opernhaus auf der Nilinsel Gezira heißt <strong>Cairo Opera House</strong>. Dort findet ihr den Großen Saal (Main Hall) und den Kleinen Saal (Small Hall).</p><p>Das <strong>Gomhouria Theatre</strong>, das <strong>Arab Music Institute</strong> und das <strong>Theatro Arkan</strong> haben jeweils eine eigene Adresse.</p><p>Tippt auf eine Vorstellung für Karten und Anfahrt. Vergleicht den Spielort mit eurem Ticket.</p>
  <details><summary>Anfahrt aus Gizeh</summary><p>Das Theatro Arkan liegt westlich der Innenstadt. Für die Oper auf der Nilinsel Gezira und die Bühnen im Zentrum prüft am Nachmittag die Fahrzeit in Uber und plant einen Zeitpuffer ein. Kontrolliert vor der Abfahrt den Spielort auf der Karte.</p></details>
  <p>Für den 25. und 26. Januar liegen hier noch keine bestätigten Termine vor.</p>
  ${days.map(([day,shows])=>'<h2>'+day+'</h2>'+shows.map(row).join('')).join('')}
