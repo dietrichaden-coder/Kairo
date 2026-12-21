@@ -548,7 +548,7 @@ if((n>=3&&n<=7)||h==='kapitel-0'){
  else window.scrollTo(0,0)
  return
 }
-if(n===35||h==='kapitel-9'){history.replaceState(null,'','#start');return render()}
+if([35,36,37].includes(n)||h==='kapitel-9'||h==='kapitel-10'){history.replaceState(null,'','#start');return render()}
 if(n===34||h==='kapitel-8'){
  const item=everyday.find(row=>String(row[0])===jump)
  main.innerHTML=everydayPage(item)
@@ -566,8 +566,8 @@ if(h==='kapitel-7'){
 }
 const mobility=h==='mobil'||category==='3'
 if(mobility)main.innerHTML=`<section class="wrap reader"><div class="returnBar"><a href="#start">← Zur Startseite</a></div><h1>Mobil in Kairo</h1><div class="grid directory" id="topics">${[2,3,4].map(i=>directory(chapters[i],i)).join('')}</div><footer><p id="status" class="muted"></p></footer></section>`
-else if(home)main.innerHTML=(category?'<div class="wrap returnHome">'+returnBar('start')+'</div>':'')+`<section class="hero"><div class="wrap"><div class="eyebrow">Ägypten &nbsp;·&nbsp; Januar 2027</div><h1>Kairo</h1><p>Für Mama und Papa</p></div></section><section class="wrap"><div class="line"><h2>Kapitel</h2><a class="muted" href="#34-6">${icon('LifeBuoy',19)} Hilfe im Notfall</a></div><div class="grid directory" id="topics">${todayLink}${chapters.map((c,i)=>i===2?directory(['Mobil in Kairo'],2).replace('href="#10"','href="#mobil"'):[3,4,5,9].includes(i)?'':directory(c,i)).join('')}<section class="topic"><h3><a href="#quiz" class="chapter direct"><span class="badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2.2M12 16v2"/></svg></span><strong>Ägypten-Quiz</strong></a></h3></section></div><footer>${pdf}<p id="status" class="muted"></p></footer></section>`
-else if(saved)main.innerHTML='<div class="wrap reader"><h1>Gemerkt</h1><div class="grid">'+(state.saved.filter(j=>pages[j]&&Number(j)!==35).map(result).join('')||'<p>Tippt in einem Abschnitt auf „Merken“, um ihn hier wiederzufinden.</p><a class="call" href="#start">Zu den Kapiteln</a>')+'</div></div>'
+else if(home)main.innerHTML=(category?'<div class="wrap returnHome">'+returnBar('start')+'</div>':'')+`<section class="hero"><div class="wrap"><div class="eyebrow">Ägypten &nbsp;·&nbsp; Januar 2027</div><h1>Kairo</h1><p>Für Mama und Papa</p></div></section><section class="wrap"><div class="line"><h2>Kapitel</h2><a class="muted" href="#34-6">${icon('LifeBuoy',19)} Hilfe im Notfall</a></div><div class="grid directory" id="topics">${todayLink}${chapters.map((c,i)=>i===2?directory(['Mobil in Kairo'],2).replace('href="#10"','href="#mobil"'):[3,4,5,9,10].includes(i)?'':directory(c,i)).join('')}<section class="topic"><h3><a href="#quiz" class="chapter direct"><span class="badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2.2M12 16v2"/></svg></span><strong>Ägypten-Quiz</strong></a></h3></section></div><footer>${pdf}<p id="status" class="muted"></p></footer></section>`
+else if(saved)main.innerHTML='<div class="wrap reader"><h1>Gemerkt</h1><div class="grid">'+(state.saved.filter(j=>pages[j]&&![35,36,37].includes(Number(j))).map(result).join('')||'<p>Tippt in einem Abschnitt auf „Merken“, um ihn hier wiederzufinden.</p><a class="call" href="#start">Zu den Kapiteln</a>')+'</div></div>'
 
 else if(aiOrder.includes(n)){main.innerHTML=aiLesson(n,jump);bookmark(n)}
 else if(n===43||n===42||n===41||n===40||n===39||n===38||(n>=25&&n<=27)){main.innerHTML=culturePage(n);bookmark(n)}
@@ -594,7 +594,7 @@ const title=pages[n][0]
 main.innerHTML=`<div class="wrap reading">${n===17?returnBar(back).replace(/<a [^>]+>.*?<\/a>/,''):returnBar(back)}<div class="content">
 <div class="context"><span>${icon(symbols[g],19)} ${chapters[g][0]}</span><button id="mark" onclick="mark(${n})"></button></div>
 <h1>${title}</h1><article>${n==35?'<div id="progress"></div>':''}${contents(n,jump)}</article>
-<div class="actions route">${n===17?'<a href="#15">← Metro</a>':pos>1?'<a href="#'+(n-1)+'">← Voriger Abschnitt</a>':''}${n<37?'<a class="active" href="#'+(n===17?"kapitel-6":n+1)+'">'+(pos===list.length?'Nächstes Kapitel · '+(n===14?'ÖPNV':n===17?'Kultur und Tickets':chapters[g+1][0]):'Weiter · '+pages[n+1][0])+' →</a>':'<a class="active" href="#start">Zur Startseite</a>'}</div>
+<div class="actions route">${n===17?'<a href="#15">← Metro</a>':pos>1?'<a href="#'+(n-1)+'">← Voriger Abschnitt</a>':''}${n===34?'<a class="active" href="#quiz">Nächstes Kapitel · Ägypten-Quiz →</a>':n<34?'<a class="active" href="#'+(n===17?"kapitel-6":n+1)+'">'+(pos===list.length?'Nächstes Kapitel · '+(n===14?'ÖPNV':n===17?'Kultur und Tickets':chapters[g+1][0]):'Weiter · '+pages[n+1][0])+' →</a>':'<a class="active" href="#start">Zur Startseite</a>'}</div>
 <footer>${dest?'<a href="#'+dest+'">App-Downloads</a>':''}${pdf}<p id="status"></p></footer></div></div>`
 bookmark(n);if(n==35)progress()
 }
