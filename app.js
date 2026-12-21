@@ -197,17 +197,17 @@ const aiOrder=aiGroups.flatMap(([,items])=>items.map(([id])=>id))
 paths.Wallet='<rect x="3" y="6" width="18" height="15" rx="3"/><path d="M3 9V6a3 3 0 0 1 3-3h12v3m3 5h-5a2.5 2.5 0 0 0 0 5h5"/>'
 paths.Tag='<path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1Z"/><circle cx="8" cy="8" r="1.5"/>'
 const everyday=[
- [6,'Phone','Hilfe im Notfall','Rettungsdienst, Polizei, Touristenpolizei oder Feuerwehr anrufen'],
+ [6,'Phone','Hilfe im Notfall','Wichtige Telefonnummern und medizinische Versorgung'],
  [0,'Wallet','Bezahlen und Trinkgeld','Preise in Euro umrechnen und Trinkgeld einschätzen'],
  [2,'CarFront','Tuk-Tuk und Taxi','Kosten einer kurzen Fahrt einschätzen und mit Uber vergleichen'],
  [4,'Tag','Preise vereinbaren','Vor der Fahrt oder dem Kauf klären, was im Preis enthalten ist']
 ]
-const medicalList=`<section class="medicalList"><h2>Medizinische Versorgung in Kairo</h2><p>Die Liste der Deutschen Botschaft enthält auch deutschsprachige Ärzte und ihre Telefonnummern.</p><div class="actions">${ext('https://kairo.diplo.de/resource/blob/1504366/022d148ef363a95ae7187e0234a84e16/medizinische-versorgung-in-kairo-data.pdf','Ärzteliste öffnen (PDF)')}</div><details class="quick"><summary>PDF offline mitnehmen</summary><p>Öffnet die Liste im WLAN. Tippt auf „Teilen“ und dann auf „In Dateien sichern“. Wählt „Auf meinem iPhone“ und tippt auf „Sichern“. Ihr findet die Liste anschließend in der App „Dateien“.</p></details></section>`
+const medicalList=`<section class="medicalList"><h2>Medizinische Versorgung</h2><p>Die Liste der Deutschen Botschaft enthält auch deutschsprachige Ärzte und ihre Telefonnummern.</p><div class="actions">${ext('https://kairo.diplo.de/resource/blob/1504366/022d148ef363a95ae7187e0234a84e16/medizinische-versorgung-in-kairo-data.pdf','Ärzteliste öffnen (PDF)')}</div><details class="quick"><summary>PDF offline mitnehmen</summary><p>Öffnet die Liste im WLAN. Tippt auf „Teilen“ und dann auf „In Dateien sichern“. Wählt „Auf meinem iPhone“ und tippt auf „Sichern“. Ihr findet die Liste anschließend in der App „Dateien“.</p></details></section>`
 function everydayPage(item){
  const rows=pages[34][1]
  if(item){
  const [id,key,name]=item
- const body=id===6?'<p><strong>In Ägypten ohne Vorwahl wählen.</strong> Wenn sich beim Tippen nichts öffnet, gebt die drei Ziffern in der Telefon-App über den Ziffernblock ein.</p>'+block(rows[6],6).replace(/<h3.*?<\/h3>/,'')+medicalList+block(rows[7],7)+block(rows[8],8):block(rows[id+1],id+1)
+ const body=id===6?'<section><h2>Wichtige Telefonnummern</h2>'+block(rows[6],6).replace(/<h3.*?<\/h3>/,'')+'</section>'+medicalList+block(rows[7],7)+block(rows[8],8):block(rows[id+1],id+1)
  return `<div class="wrap reading internet">${returnBar('34')}<div class="content"><h1>${name}</h1><article class="everyText">${body}</article><div class="actions route"><a href="#34">← Alltag und Sicherheit</a></div></div></div>`
  }
  const cards=items=>`<div class="googleChoices">${items.map(([id,key,title,desc])=>`<a href="#34-${id}"><span class="aiIcon">${icon(key,24)}</span><span><strong>${title}</strong><small>${desc}</small></span></a>`).join('')}</div>`
