@@ -207,7 +207,7 @@ function everydayPage(item){
  const rows=pages[34][1]
  if(item){
  const [id,key,name]=item
- const body=id===6?'<section><h2>Wichtige Telefonnummern</h2>'+block(rows[6],6).replace(/<h3.*?<\/h3>/,'')+'</section>'+medicalList+block(rows[7],7)+block(rows[8],8):block(rows[id+1],id+1)
+ const body=id===6?'<details class="fold"><summary><span>Wichtige Telefonnummern</span></summary>'+block(rows[6],6).replace(/<h3.*?<\/h3>/,'')+'</details>'+medicalList+block(rows[7],7)+block(rows[8],8):block(rows[id+1],id+1)
  return `<div class="wrap reading internet">${returnBar('34')}<div class="content"><h1>${name}</h1><article class="everyText">${body}</article><div class="actions route"><a href="#34">← Alltag und Sicherheit</a></div></div></div>`
  }
  const cards=items=>`<div class="googleChoices">${items.map(([id,key,title,desc])=>`<a href="#34-${id}"><span class="aiIcon">${icon(key,24)}</span><span><strong>${title}</strong><small>${desc}</small></span></a>`).join('')}</div>`
