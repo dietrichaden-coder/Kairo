@@ -7,7 +7,7 @@ zoom();$('#size').onclick=()=>{state.big=!state.big;save();zoom()}
 $('.close').innerHTML=icon('X')
 const card=(i,n=coords[i],title=chapters[i][0],desc=chapters[i][2])=>`<a class="chapter" data-topic="${i}" href="#${n}"><span class="badge">${icon(symbols[i],26)}</span><span class="summary"><strong>${title}</strong><small>${desc}</small></span><i>${String(i+1).padStart(2,"0")}</i></a>`
 const result=n=>card(group(n),n,Number(n)===3?"Vorbereitung und App-Downloads":Number(n)===15?"ÖPNV · Metro, Busse und Fernverkehr":Number(n)===10?"Uber · Alle Schritte":Number(n)===18?"Google Maps":Number(n)===21?"Google Übersetzer":pages[n][0],(group(n)===5?'Vorbereitung und App-Downloads':[3,8,10,15,34,35].includes(Number(n))?chapters[group(n)][2]:chapters[group(n)][0]))
-const pdf='<a href="Digitaler_Reisebegleiter_Kairo.pdf" target="_blank" rel="noopener">'+icon('Download',18)+' Reiseführer als PDF</a>'
+const pdf='<a href="Kairo-Januar-2027.pdf" target="_blank" rel="noopener">'+icon('Download',18)+' Reiseführer als PDF</a>'
 function enlarge(b){
  inside.innerHTML='<h2>Abbildung</h2><div class="zoomPicture" tabindex="0">'+b.querySelector('img').outerHTML+'</div>'
  modal.showModal();modal.scrollTop=0
@@ -611,7 +611,7 @@ async function checkOffline(){
  sw.addEventListener('controllerchange',()=>{
  if(updating){updating=false;location.reload()}
  })
- await sw.register('./sw.js')
+ await sw.register('./sw.js',{updateViaCache:'none'})
  await Promise.race([sw.ready,new Promise((_,reject)=>setTimeout(reject,30000))])
  const cacheNames=await caches.keys()
  const base=new URL('./',location.href).href
@@ -619,7 +619,7 @@ async function checkOffline(){
  let complete=false
  for(const name of names){
  const cache=await caches.open(name)
- const matches=await Promise.all(['./','app.js','guide.js','style.css','Digitaler_Reisebegleiter_Kairo.pdf','Aerzteliste-Kairo.pdf'].map(path=>cache.match(new URL(path,base).href)))
+ const matches=await Promise.all(['./','app.js','guide.js','style.css','Kairo-Januar-2027.pdf','Aerzteliste-Kairo.pdf'].map(path=>cache.match(new URL(path,base).href)))
  if(matches.every(Boolean)){complete=true;break}
  }
  if(!complete)throw Error()
