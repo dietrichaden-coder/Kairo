@@ -288,6 +288,41 @@ async function copyRide(btn){
  clearTimeout(btn.resetRide)
  btn.resetRide=setTimeout(()=>btn.innerHTML='Uber '+icon('Copy',18),1600)
 }
+function aiLesson(n,jump){
+ if(n===30)return audioGuide(jump)
+ const [title,b]=pages[n]
+ const at=i=>block(b[i],i)
+ const quote=t=>block(['quote',t])
+ const steps=items=>'<h2>So startet ihr</h2><ol>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ol>'
+ const fold=([id,label,body])=>`<details name="lesson${n}" id="part${id}" ${String(id)===jump?'open':''}><summary>${label}</summary>${body}</details>`
+ let intro,rows,heading='Beispielfragen',note=''
+ if(n===28){
+ intro=['Öffnet ChatGPT auf dem iPhone.','Tippt eure Frage auf Deutsch ein, sprecht sie ein oder fügt ein Foto hinzu.','Sendet die Frage und fragt nach, wenn etwas unklar bleibt.']
+ rows=[[0,'Eine Frage stellen',quote('Wie unterscheiden sich die drei großen ägyptischen Museen in Kairo und Gizeh?')],[1,'Eine Antwort vereinfachen',quote('Erkläre mir das bitte in drei kurzen Sätzen.')],[2,'ChatGPT herunterladen',at(2)]]
+ heading='Zum Ausprobieren';note=b[3][1]
+ }else if(n===29){
+ intro=b.slice(2,5).map(x=>x[1])
+ heading='Beispiel mit Hieroglyphen'
+ rows=[[1,'Beispielfoto ansehen',at(1)],[5,'Frage zum Foto',at(5)]]
+ note=b[6][1]
+ }else if(n===31){
+ intro=['Wählt ein Ausstellungsstück aus.','Nennt den Namen von der Museumstafel oder fügt ein Foto hinzu, sofern Fotografieren erlaubt ist.','Wählt unten eine Frage und passt sie an euren Fund an.']
+ rows=[1,4,7,10,13].map(i=>[i,b[i][1],at(i+1)+at(i+2)])
+ note=b[16][1]
+ }else if(n===32){
+ intro=['Wählt unten eine Situation aus.','Kopiert die passende Frage in ChatGPT oder sprecht sie ein.','Ergänzt bei Bedarf ein Foto oder euren Standort.']
+ rows=['Ein Bauwerk erkennen','Speisekarte und Gespräch übersetzen','Eine Moschee besuchen','Einen halben Tag planen','Pyramiden und Sphinx vergleichen','Erinnerungen festhalten'].map((t,j)=>[2*j+1,t,j===1?b[4][1].split('“ Oder: „').map(quote).join(''):at(2*j+2)])
+ note=b[13][1]
+ }else{
+ intro=['Kopiert die Vorlage unten und fügt sie in einen neuen Chat ein.','Passt den Text an eure Interessen an und sendet ihn ab.','Öffnet unterwegs denselben Chat für weitere Fragen und Fotos.']
+ heading='Vorlage und Beispiel'
+ rows=[[1,'Vorlage für euren Reisechat',at(1)],[2,'Nach historischen Quellen fragen',quote('Was weiß man darüber aus historischen Quellen?')]]
+ }
+ return `<div class="wrap reading internet">${returnBar('kapitel-7').replace('Zurück zum Menü','Mit KI auf Reisen')}<div class="content">
+ <div class="context"><h1>${title}</h1><button id="mark" onclick="mark(${n})"></button></div>
+ <article class="tutorial holy">${steps(intro)}<h2>${heading}</h2>${rows.map(fold).join('')}${note?'<p>'+note+'</p>':''}</article>
+ <footer><a href="#3">App-Downloads</a>${pdf}<p id="status"></p></footer></div></div>`
+}
 function audioGuide(jump){
  const blocks=pages[30][1]
  const examples=[[6,'Cheops-Pyramide'],[8,'Im Museum'],[10,'Inschrift entziffern']]
@@ -470,7 +505,7 @@ else if(n>=18&&n<=23){
  if(state.saved.some(v=>v>start&&v<=start+2)){state.saved=[...new Set(state.saved.map(v=>v>start&&v<=start+2?start:v))];save()}
  bookmark(start)
 }
-else if(n===30){main.innerHTML=audioGuide(jump);bookmark(30)}
+else if(aiOrder.includes(n)){main.innerHTML=aiLesson(n,jump);bookmark(n)}
 else if(n===42||n===41||n===40||n===39||n===38||(n>=25&&n<=27)){main.innerHTML=culturePage(n);bookmark(n)}
 else if(n===15){
  main.innerHTML=transitPage()
@@ -497,10 +532,6 @@ main.innerHTML=`<div class="wrap reading">${n===17?returnBar(back).replace(/<a [
 <h1>${title}</h1><article>${n==35?'<div id="progress"></div>':''}${contents(n,jump)}</article>
 <div class="actions route">${n===17?'<a href="#15">← Metro</a>':pos>1?'<a href="#'+(n-1)+'">← Voriger Abschnitt</a>':''}${n<37?'<a class="active" href="#'+(n===17?"kapitel-5":n+1)+'">'+(pos===list.length?'Nächstes Kapitel · '+(n===14?'ÖPNV':chapters[g+1][0]):'Weiter · '+pages[n+1][0])+' →</a>':'<a class="active" href="#start">Zur Startseite</a>'}</div>
 <footer>${dest?'<a href="#'+dest+'">App-Downloads</a>':''}${pdf}<p id="status"></p></footer></div></div>`
-if(g===7){
- const i=aiOrder.indexOf(n),prev=aiOrder[i-1],next=aiOrder[i+1]
- $('.route').innerHTML=(prev?`<a href="#${prev}">← Voriger Abschnitt</a>`:'')+`<a class="active" href="#${next||34}">${next?'Weiter · '+pages[next][0]:'Nächstes Kapitel · Alltag und Sicherheit'} →</a>`
-}
 bookmark(n);if(n==35)progress()
 }
 if($('#status'))$('#status').textContent=offlineText;document.title=(mobility?'Mobil in Kairo':home?'Kairo':saved?'Gemerkt':n===10?'Uber':n===15?'ÖPNV':n>=18&&n<=20?'Google Maps':n>=21&&n<=23?'Google Übersetzer':pages[n][0])+' · Digital unterwegs';window.scrollTo(0,0)
