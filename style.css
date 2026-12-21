@@ -133,3 +133,11 @@ dialog:has(img){overflow:hidden}
 dialog .close{min-width:44px;min-height:44px}
 .zoomPicture{clear:both;max-height:calc(86dvh - 120px);overflow:auto;overscroll-behavior:contain}
 .zoomPicture img{min-width:650px}
+
+.holy details{border-bottom:1px solid var(--line);padding:0 4px}
+.holy summary{display:block;position:relative;cursor:pointer;padding:14px 36px 14px 0;font-weight:650;color:var(--ink);line-height:1.35}
+.holy summary::-webkit-details-marker{display:none}
+.holy summary small{display:block;color:var(--sea);font-weight:500;font-size:.92rem;margin-bottom:3px}
+.holy summary:after{content:"+";position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:1.45rem;color:var(--sea)}
+.holy details[open] summary:after{content:"−"}
+.holy details[open]{padding-bottom:12px}

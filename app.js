@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),icon=(k,w=22)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[k]}</svg>`,symbols='Smartphone Wifi Car CarFront TrainFront Map Landmark Sparkles LifeBuoy ListChecks Link'.split(' '), main=$('main'),modal=$('dialog'),inside=$('#inside'),coords=chapters.map(c=>parseInt(c[1])),group=n=>[38,39,40].includes(Number(n))?6:coords.findLastIndex(i=>n>=i)
+const $=s=>document.querySelector(s),icon=(k,w=22)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[k]}</svg>`,symbols='Smartphone Wifi Car CarFront TrainFront Map Landmark Sparkles LifeBuoy ListChecks Link'.split(' '), main=$('main'),modal=$('dialog'),inside=$('#inside'),coords=chapters.map(c=>parseInt(c[1])),group=n=>[38,39,40,41].includes(Number(n))?6:coords.findLastIndex(i=>n>=i)
 let state={saved:[],done:[],big:false}
 try{Object.assign(state,JSON.parse(localStorage.kairo2027||'{}'))}catch{}
 function save(){try{localStorage.kairo2027=JSON.stringify(state)}catch{$('#status')?.replaceChildren('Speichern nur für diese Sitzung möglich')}}
@@ -98,13 +98,13 @@ const goals={
 '14-1':'Den Fahrpreis vor der Buchung sehen.','14-3':'Einen eigenen Fahrpreis vorschlagen.','14-5':'Weitere Fahrtangebote finden.',
 15:'Start, Ziel und die passende Linie finden.',17:'Verbindungen in Kairo und für Ausflüge finden.',
 18:'Hotel und Museum als Favoriten sichern.',19:'Zu Fuß, mit dem Auto oder dem Nahverkehr ans Ziel kommen.',20:'Den Stadtplan von Kairo ohne Internet öffnen.',21:'Eine deutsche Frage auf Arabisch zeigen.',22:'Die Kamera auf den arabischen Text richten und die Übersetzung lesen.',23:'Deutsch und Arabisch ohne mobile Daten nutzen.',
-40:'Die Narmer-Palette und das Museum am Tahrir-Platz.',39:'Tutanchamun, die Boote des Cheops und Tickets für Gizeh.',38:'Königliche Mumien, Eintrittskarten und Anfahrt nach Fustat.',25:'Restaurants und Ausflüge anhand von Bewertungen vergleichen.',26:'Sprache, Abholung und Treffpunkt vor der Buchung prüfen.',27:'Museen und historische Orte im offiziellen Tourismusportal entdecken.',
+41:'Vier koptische Kirchen und sechs Moscheen mit Karte.',40:'Die Narmer-Palette und das Museum am Tahrir-Platz.',39:'Tutanchamun, die Boote des Cheops und Tickets für Gizeh.',38:'Königliche Mumien, Eintrittskarten und Anfahrt nach Fustat.',25:'Restaurants und Ausflüge anhand von Bewertungen vergleichen.',26:'Sprache, Abholung und Treffpunkt vor der Buchung prüfen.',27:'Museen und historische Orte im offiziellen Tourismusportal entdecken.',
 28:'Fragen per Foto, Stimme oder Text stellen.',29:'Die KI nach sichtbaren Zeichen und ihrer Bedeutung fragen.',30:'Euch vor Ort eine Geschichte erzählen lassen.',31:'Mit Beispielfragen Details entdecken und Funde zeitlich einordnen.',32:'Gespräche führen, den Tag planen und Erinnerungen festhalten.',33:'Der KI einmal eure Interessen nennen und unterwegs weiterfragen.',
 '34-0':'Beträge in Euro umrechnen und Trinkgeld einschätzen.','34-2':'Einen Richtwert für kurze Fahrten finden.','34-4':'Vor der Fahrt oder dem Kauf einen Preis absprechen.','34-6':'Rettungsdienst, Polizei oder Touristenpolizei anrufen.',
 35:'Apps, Tickets, Gepäck und Notfallkontakte vor der Abreise prüfen.',36:'Offizielle Seiten zu Ägypten, Museen und Apps aufrufen.',37:'Direkt zu den Anbietern für Fahrten, Ausflüge und Essen gelangen.'}
 function menuRows(g){
  const n=coords[g]
- if(n===25)return [38,39,40,27].map(j=>[j,pages[j][0]])
+ if(n===25)return [38,39,40,41,27].map(j=>[j,pages[j][0]])
  if(n===18)return [[18,"Google Maps"],[21,"Google Übersetzer"]]
  return [14,34].includes(n)?pages[n][1].flatMap(([k,t],i)=>['h','help'].includes(k)?[[n+'-'+i,k==='help'?'Notrufnummern':t]]:[]):sections(g).map(j=>[j,label(j)])
 }
@@ -275,7 +275,33 @@ function transitPage(){
 pages[38]=['Nationalmuseum der ägyptischen Zivilisation (NMEC)',[]]
 pages[39]=['Grand Egyptian Museum (GEM) in Gizeh',[]]
 pages[40]=['Ägyptisches Museum am Tahrir-Platz',[]]
+pages[41]=['Kirchen und Moscheen',[]]
+function sacredPlaces(){
+ const places=[
+ ['Koptische Kirchen',[
+ ['Alt-Kairo','Hängende Kirche','The Hanging Church Coptic Cairo','Die Marienkirche ruht über dem Tor der römischen Festung Babylon. Achtet drinnen auf die hölzerne Decke. Zum Eingang führt eine Treppe.'],
+ ['Alt-Kairo','Abu Serga','Saints Sergius and Bacchus Church Coptic Cairo','Die Kirche ist den Heiligen Sergius und Bacchus geweiht. Der Überlieferung nach fand die Heilige Familie in der Grotte unter der Kirche Schutz.'],
+ ['Alt-Kairo','St. Barbara','Saint Barbara Church Coptic Cairo','Eine weitere Station im koptischen Viertel. Nehmt euch Zeit für die Ikonen und die Geschichte der Märtyrerin Barbara.'],
+ ['Abbassia','Markuskathedrale','Saint Mark Coptic Orthodox Cathedral Abbassia','Hier befindet sich der Schrein des heiligen Markus. Die Kathedrale liegt außerhalb von Alt-Kairo. Klärt vor der Anfahrt, ob ein Besuch möglich ist.']]],
+ ['Moscheen',[
+ ['Fustat · Alt-Kairo','Amr-ibn-al-As-Moschee','Mosque of Amr ibn al As Fustat','Am Standort der ersten Moschee Ägyptens steht heute ein mehrfach umgebauter Bau. Diesen Besuch könnt ihr mit den Kirchen von Alt-Kairo verbinden.'],
+ ['Zitadelle','Muhammad-Ali-Moschee','Muhammad Ali Mosque Citadel','Die helle Steinverkleidung gab ihr den Namen Alabastermoschee. Sie liegt innerhalb der Saladin-Zitadelle.'],
+ ['Salah-ad-Din-Platz','Sultan-Hassan-Moschee','Mosque Madrasa of Sultan Hassan','Die Anlage aus dem 14. Jahrhundert war zugleich Moschee und Lehrstätte. Vom Innenhof aus seht ihr die vier großen, offenen Hallen.'],
+ ['Salah-ad-Din-Platz','Al-Rifa’i-Moschee','Al Rifai Mosque','Direkt gegenüber der Sultan-Hassan-Moschee. Vergleicht die beiden Fassaden. Die Al-Rifa’i-Moschee entstand mehrere Jahrhunderte später.'],
+ ['Islamisches Kairo','Al-Azhar-Moschee','Al Azhar Mosque','Die Moschee ist eng mit der Geschichte der islamischen Gelehrsamkeit verbunden. Achtet auf die unterschiedlichen Formen der Minarette.'],
+ ['Al-Qata’i · nahe Sayyida Zeinab','Ibn-Tulun-Moschee','Mosque of Ibn Tulun','Besonders auffällig sind der weite Innenhof, die langen Arkaden und das Minarett mit seiner außen verlaufenden Wendeltreppe.']]]
+ ]
+ const row=([area,title,query,info])=>`<details><summary><small>${area}</small>${title}</summary><p>${info}</p><div class="external">${ext('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query+', Cairo, Egypt'),'In Google Maps öffnen')}</div></details>`
+ return `<div class="wrap reading internet">${returnBar('kapitel-6')}<div class="content">
+ <div class="context"><h1>Kirchen und Moscheen</h1><button id="mark" onclick="mark(41)"></button></div>
+ <article class="tutorial holy"><p>Für einen kurzen Rundgang in Alt-Kairo bieten sich die ersten drei Kirchen an. Tippt auf einen Namen für Besuchstipps und die Karte.</p>
+ ${places.map(([title,items])=>'<h2>'+title+'</h2>'+items.map(row).join('')).join('')}
+ <h2>Vor dem Besuch</h2><p>Bedeckt Schultern und Knie. Zieht vor dem Gebetsraum einer Moschee die Schuhe aus und nehmt ein Tuch für den Kopf mit. Während der Gebete kann der Zugang eingeschränkt sein. Fragt vor dem Fotografieren nach.</p></article>
+ <footer>${pdf}<p id="status"></p></footer></div></div>`
+}
 function culturePage(n){
+ if(n===41)return sacredPlaces()
+
  if(n===40)return `<div class="wrap reading internet">${returnBar('kapitel-6')}<div class="content">
  <div class="context"><h1>${pages[40][0]}</h1><button id="mark" onclick="mark(40)"></button></div>
  <article class="tutorial"><p>Gebt bei Uber „The Egyptian Museum, Tahrir Square“ ein. Prüft vor der Buchung, ob das Ziel am Tahrir-Platz in der Innenstadt von Kairo liegt. Die beiden anderen Museen liegen in Gizeh und Fustat.</p>
@@ -405,7 +431,7 @@ else if(n>=18&&n<=23){
  if(state.saved.some(v=>v>start&&v<=start+2)){state.saved=[...new Set(state.saved.map(v=>v>start&&v<=start+2?start:v))];save()}
  bookmark(start)
 }
-else if(n===40||n===39||n===38||(n>=25&&n<=27)){main.innerHTML=culturePage(n);bookmark(n)}
+else if(n===41||n===40||n===39||n===38||(n>=25&&n<=27)){main.innerHTML=culturePage(n);bookmark(n)}
 else if(n===15){
  main.innerHTML=transitPage()
 
