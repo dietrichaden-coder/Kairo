@@ -16,7 +16,7 @@ function toggle(key,n){state[key]=state[key].includes(n)?state[key].filter(x=>x!
 function mark(n){toggle('saved',n);bookmark(n)}
 function bookmark(n){let el=$('#mark'),on=state.saved.includes(n);el.innerHTML=icon('Bookmark')+(on?' Gemerkt':' Merken');el.className=on?'saved':'';el.setAttribute('aria-pressed',on)}
 const appCategories=[
- ['Wifi','Internet und Kontakt',[[4,1,'Eine Reise-eSIM für Ägypten kaufen und verwalten.'],[4,2,'Nachrichten und Fotos an Familie und Freunde schicken.']]],
+ ['Wifi','Mobiles Internet',[[4,1,'Eine Reise-eSIM für Ägypten kaufen und verwalten.']]],
  ['Map','Orientierung und Sprache',[[4,3,'Orte speichern und den Weg zum Hotel finden.'],[4,4,'Gespräche und Speisekarten ins Deutsche übersetzen.'],[28,2,'Fotos erklären lassen und Fragen zu Sehenswürdigkeiten stellen.']]],
  ['Car','Fahrdienste',[[3,1,'Ein Auto bestellen und den Preis vor der Fahrt sehen.'],[3,2,'Eine Fahrt in Kairo buchen, wenn ihr eine Alternative zu Uber sucht.'],[3,3,'Einen Fahrpreis vorschlagen und Angebote vergleichen.'],[3,4,'Fahrten in der Nähe finden und Preise prüfen.']]],
  ['TrainFront','Metro, Bus und Bahn',[[6,1,'Eine Metrofahrt in Kairo direkt in Safari planen.'],[6,2,'Buslinien und Fahrpläne in Kairo nachsehen.'],[6,3,'Einen Platz im Kleinbus buchen.'],[7,1,'Fernbusse für Ausflüge nach Alexandria und in andere Städte finden.'],[7,2,'Zugverbindungen und Abfahrtszeiten nachschlagen.']]],
@@ -31,21 +31,12 @@ function downloadsPage(){
  }).join('')}</section>`).join('')
  return `<div class="wrap reading internet">${returnBar('start').replace(/<a [^>]+>.*?<\/a>/,'')}<div class="content downloads">
  <div class="context"><h1>Vorbereitung und App-Downloads</h1><button id="mark" onclick="mark(3)"></button></div>
- <p>Installiert die Apps, die ihr nutzen möchtet, am besten zu Hause im WLAN. Tippt auf „App Store“, um die jeweilige App auf dem iPhone zu öffnen.</p>
+ <p>Diese Vorschlagsliste hilft euch bei der Auswahl. Installiert nur die Apps, die ihr nutzen möchtet – am besten zu Hause im WLAN. Tippt auf „App Store“, um die jeweilige App auf dem iPhone zu öffnen.</p>
  <article>${groups}<aside class="tip">Den QR-Code für die Holafly-eSIM erhaltet ihr nach dem Kauf separat.</aside></article>
  <div class="actions route"><a href="#start">Zur Startseite</a><a href="#8" class="active">Weiter · Mobiles Internet →</a></div>
  <footer>${pdf}<p id="status"></p></footer></div></div>`
 }
-function departurePage(){
- const groups=[['Smartphone','Apps und Mobilfunk',[0,1,4]],['Map','Karten und Sprache',[2,3]],['BookOpen','Tickets und Sicherheit',[5,7,8]],['Check','Handgepäck',[6]]]
- const items=pages[35][1]
- return `<div class="wrap reading internet">${returnBar('start').replace(/<a [^>]+>.*?<\/a>/,'')}<div class="content departure">
- <div class="context"><h1>Abreise-Checkliste</h1><button id="mark" onclick="mark(35)"></button></div>
- <p>Tippt auf eine Zeile, um sie abzuhaken. Eure Häkchen bleiben auf diesem Gerät gespeichert.</p>
- <div id="progress" role="status"></div>
- <article>${groups.map(([key,title,ids])=>`<section><h2>${icon(key,23)}${title}</h2>${ids.map(i=>block(items[i],i)).join('')}</section>`).join('')}${block(items[9],9)}</article>
- <div class="actions route"><a href="#start">Zur Startseite</a></div><footer><p id="status"></p></footer></div></div>`
-}
+
 function progress(){let k=state.done.length;$('#progress').innerHTML=k+' von 9 erledigt<progress value="'+k+'" max="9"></progress>'}
 async function copyText(b){let t=b.previousElementSibling;try{await navigator.clipboard.writeText(t.innerText);b.textContent='Kopiert'}catch{let r=document.createRange();r.selectNodeContents(t);let s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Markiert – bitte kopieren'}setTimeout(()=>b.innerHTML=icon('Copy',18)+' Kopieren',2600)}
 const ext=(u,t)=>`<a href="${u}" rel="noopener noreferrer" target="_top">${t} ${icon('ExternalLink',16)}</a>`
@@ -88,7 +79,7 @@ case 'help':return '<h3 id="part'+i+'">Hilfe im Notfall</h3><div class="numbers"
 case 'check':return `<label class="row"><input type="checkbox" ${state.done.includes(i)?'checked':''} onchange="toggle('done',${i});progress()">${t}</label>`
 default:return '<p>'+t+'</p>'}}
 const titles={
-3:'Uber, Careem, inDrive und DiDi',4:'Holafly, WhatsApp und Google',5:'Tripadvisor, GetYourGuide und Talabat',6:'Metro und Stadtbusse',7:'Fernbus und Bahn',8:'SIM oder eSIM? So geht ihr online',9:'Holafly einrichten und nutzen',12:'Preis prüfen und Fahrt bestellen',17:'Stadtbus, Fernbus und Bahn',18:'Google Maps · Orte speichern',19:'Google Maps · Route planen',20:'Offlinekarte herunterladen',21:'Fragen übersetzen',22:'Speisekarte per Kamera übersetzen',23:'Sprachen offline speichern',25:'Tripadvisor · Bewertungen lesen',26:'GetYourGuide · Touren buchen',27:'Experience Egypt · Reiseideen',28:'ChatGPT kennenlernen',29:'Fotos erklären lassen',30:'KI als Audioguide nutzen',31:'Fragen zu Museumsstücken stellen',32:'Sechs Tipps für den Reisealltag',33:'Einen eigenen Reisechat starten',35:'Alle neun Punkte abhaken',36:'Reisehinweise, Tickets und App-Hilfe',37:'Fahrdienste, Nahverkehr und Touren'}
+3:'Uber, Careem, inDrive und DiDi',4:'Holafly und Google',5:'Tripadvisor, GetYourGuide und Talabat',6:'Metro und Stadtbusse',7:'Fernbus und Bahn',8:'SIM oder eSIM? So geht ihr online',9:'Holafly einrichten und nutzen',12:'Preis prüfen und Fahrt bestellen',17:'Stadtbus, Fernbus und Bahn',18:'Google Maps · Orte speichern',19:'Google Maps · Route planen',20:'Offlinekarte herunterladen',21:'Fragen übersetzen',22:'Speisekarte per Kamera übersetzen',23:'Sprachen offline speichern',25:'Tripadvisor · Bewertungen lesen',26:'GetYourGuide · Touren buchen',27:'Experience Egypt · Reiseideen',28:'ChatGPT kennenlernen',29:'Fotos erklären lassen',30:'KI als Audioguide nutzen',31:'Fragen zu Museumsstücken stellen',32:'Sechs Tipps für den Reisealltag',33:'Einen eigenen Reisechat starten',35:'Alle neun Punkte abhaken',36:'Reisehinweise, Tickets und App-Hilfe',37:'Fahrdienste, Nahverkehr und Touren'}
 const label=j=>titles[j]||pages[j][0]
 const sections=g=>Object.keys(pages).filter(j=>group(j)==g)
 const goals={
@@ -231,7 +222,7 @@ function everydayPage(item){
  <p>Hier findet ihr die Notrufnummern für Ägypten und könnt direkt anrufen. Für den Alltag in Kairo gibt es Tipps zu Bargeld, Trinkgeld und fairen Preisen.</p>
  <section>${cards(everyday.slice(0,1))}</section>
  <section><h2>Geld und Preise</h2>${cards(everyday.slice(1))}</section>
- <div class="actions route"><a href="#35">Weiter zur Abreise-Checkliste →</a></div></div></div>`
+ </div></div>`
 }
 function aiOverview(){
  return `<div class="wrap reading internet">${returnBar('start').replace(/<a [^>]+>.*?<\/a>/,'')}<div class="content aiOverview">
@@ -531,7 +522,7 @@ function render(){
 if(location.hash==='#aktuell'){
  modal.close()
  main.innerHTML=`<div class="wrap reading daily">${returnBar('start').replace(/<a [^>]+>.*?<\/a>/,'')}<div class="content"><div class="context"><h1>Aktuelles</h1><button class="copy" onclick="daily()">Aktualisieren</button></div><article id="daily" aria-live="polite">Das Briefing wird geladen …</article><div class="actions route"><a href="#start">Zur Startseite</a></div></div></div>`
- $('nav').innerHTML='<a href="#start" class="on">'+icon('BookOpen')+'Kapitel</a><a href="#35">'+icon('ListChecks')+'Checkliste</a><a href="#gemerkt">'+icon('Bookmark')+'Gemerkt</a>'
+ $('nav').innerHTML='<a href="#start" class="on">'+icon('BookOpen')+'Kapitel</a><a href="#gemerkt">'+icon('Bookmark')+'Gemerkt</a>'
  document.title='Aktuelles · Digital unterwegs'
  window.scrollTo(0,0);daily();return
 }
@@ -544,7 +535,7 @@ if(location.hash==='#kapitel-2')history.replaceState(null,'','#10')
 if(location.hash==='#kapitel-1')history.replaceState(null,'','#8')
 if(/^#(kapitel-5|1[89]|2[0-3])(?:-|$)/.test(location.hash))history.replaceState(null,'',/^#2[1-3]/.test(location.hash)?'#4-4':location.hash==='#kapitel-5'?'#3':'#4-3')
 modal.close();let h=location.hash.slice(1),n=Number(h.split('-')[0]),jump=h.split('-')[1],g=group(n),saved=h=='gemerkt',home=!pages[n]&&!saved,category=/^kapitel-([0-9]+)$/.exec(h)?.[1]
-$('nav').innerHTML=[['start','BookOpen','Kapitel'],['35','ListChecks','Checkliste'],['gemerkt','Bookmark','Gemerkt']].map(([l,s,t],i)=>`<a href="#${l}" class="${[!saved&&n!=35,n==35,saved][i]?'on':''}">${icon(s)}${t}</a>`).join('')
+$('nav').innerHTML=[['start','BookOpen','Kapitel'],['gemerkt','Bookmark','Gemerkt']].map(([l,s,t],i)=>`<a href="#${l}" class="${[!saved,saved][i]?'on':''}">${icon(s)}${t}</a>`).join('')
 if(h==='quiz'){quizPage();window.scrollTo(0,0);return}
 if((n>=3&&n<=7)||h==='kapitel-0'){
  if(state.saved.some(x=>x>=4&&x<=7)){state.saved=[...new Set(state.saved.map(x=>x>=4&&x<=7?3:x))];save()}
@@ -557,14 +548,7 @@ if((n>=3&&n<=7)||h==='kapitel-0'){
  else window.scrollTo(0,0)
  return
 }
-if(n===35||h==='kapitel-9'){
- main.innerHTML=departurePage()
- bookmark(35);progress()
- $('#status').textContent=offlineText
- document.title='Abreise-Checkliste · Digital unterwegs'
- window.scrollTo(0,0)
- return
-}
+if(n===35||h==='kapitel-9'){history.replaceState(null,'','#start');return render()}
 if(n===34||h==='kapitel-8'){
  const item=everyday.find(row=>String(row[0])===jump)
  main.innerHTML=everydayPage(item)
@@ -582,8 +566,8 @@ if(h==='kapitel-7'){
 }
 const mobility=h==='mobil'||category==='3'
 if(mobility)main.innerHTML=`<section class="wrap reader"><div class="returnBar"><a href="#start">← Zur Startseite</a></div><h1>Mobil in Kairo</h1><div class="grid directory" id="topics">${[2,3,4].map(i=>directory(chapters[i],i)).join('')}</div><footer><p id="status" class="muted"></p></footer></section>`
-else if(home)main.innerHTML=(category?'<div class="wrap returnHome">'+returnBar('start')+'</div>':'')+`<section class="hero"><div class="wrap"><div class="eyebrow">Ägypten &nbsp;·&nbsp; Januar 2027</div><h1>Kairo</h1><p>Für Mama und Papa</p></div></section><section class="wrap"><div class="line"><h2>Kapitel</h2><a class="muted" href="#34-6">${icon('LifeBuoy',19)} Hilfe im Notfall</a></div><div class="grid directory" id="topics">${todayLink}${chapters.map((c,i)=>i===2?directory(['Mobil in Kairo'],2).replace('href="#10"','href="#mobil"'):[3,4,5].includes(i)?'':directory(c,i)).join('')}<section class="topic"><h3><a href="#quiz" class="chapter direct"><span class="badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2.2M12 16v2"/></svg></span><strong>Ägypten-Quiz</strong></a></h3></section></div><footer>${pdf}<p id="status" class="muted"></p></footer></section>`
-else if(saved)main.innerHTML='<div class="wrap reader"><h1>Gemerkt</h1><div class="grid">'+(state.saved.filter(j=>pages[j]).map(result).join('')||'<p>Tippt in einem Abschnitt auf „Merken“, um ihn hier wiederzufinden.</p><a class="call" href="#start">Zu den Kapiteln</a>')+'</div></div>'
+else if(home)main.innerHTML=(category?'<div class="wrap returnHome">'+returnBar('start')+'</div>':'')+`<section class="hero"><div class="wrap"><div class="eyebrow">Ägypten &nbsp;·&nbsp; Januar 2027</div><h1>Kairo</h1><p>Für Mama und Papa</p></div></section><section class="wrap"><div class="line"><h2>Kapitel</h2><a class="muted" href="#34-6">${icon('LifeBuoy',19)} Hilfe im Notfall</a></div><div class="grid directory" id="topics">${todayLink}${chapters.map((c,i)=>i===2?directory(['Mobil in Kairo'],2).replace('href="#10"','href="#mobil"'):[3,4,5,9].includes(i)?'':directory(c,i)).join('')}<section class="topic"><h3><a href="#quiz" class="chapter direct"><span class="badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2.2M12 16v2"/></svg></span><strong>Ägypten-Quiz</strong></a></h3></section></div><footer>${pdf}<p id="status" class="muted"></p></footer></section>`
+else if(saved)main.innerHTML='<div class="wrap reader"><h1>Gemerkt</h1><div class="grid">'+(state.saved.filter(j=>pages[j]&&Number(j)!==35).map(result).join('')||'<p>Tippt in einem Abschnitt auf „Merken“, um ihn hier wiederzufinden.</p><a class="call" href="#start">Zu den Kapiteln</a>')+'</div></div>'
 
 else if(aiOrder.includes(n)){main.innerHTML=aiLesson(n,jump);bookmark(n)}
 else if(n===43||n===42||n===41||n===40||n===39||n===38||(n>=25&&n<=27)){main.innerHTML=culturePage(n);bookmark(n)}
