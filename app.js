@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s),icon=(k,w=22)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[k]}</svg>`,symbols='Smartphone Wifi Car CarFront TrainFront Map Landmark Sparkles LifeBuoy ListChecks Link'.split(' '), main=$('main'),modal=$('dialog'),inside=$('#inside'),coords=chapters.map(c=>parseInt(c[1])),group=n=>coords.findLastIndex(i=>n>=i)
+const $=s=>document.querySelector(s),icon=(k,w=22)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[k]}</svg>`,symbols='Smartphone Wifi Car CarFront TrainFront Map Landmark Sparkles LifeBuoy ListChecks Link'.split(' '), main=$('main'),modal=$('dialog'),inside=$('#inside'),coords=chapters.map(c=>parseInt(c[1])),group=n=>Number(n)===38?6:coords.findLastIndex(i=>n>=i)
 let state={saved:[],done:[],big:false}
 try{Object.assign(state,JSON.parse(localStorage.kairo2027||'{}'))}catch{}
 function save(){try{localStorage.kairo2027=JSON.stringify(state)}catch{$('#status')?.replaceChildren('Speichern nur für diese Sitzung möglich')}}
@@ -98,13 +98,13 @@ const goals={
 '14-1':'Den Fahrpreis vor der Buchung sehen.','14-3':'Einen eigenen Fahrpreis vorschlagen.','14-5':'Weitere Fahrtangebote finden.',
 15:'Start, Ziel und die passende Linie finden.',17:'Verbindungen in Kairo und für Ausflüge finden.',
 18:'Hotel und Museum als Favoriten sichern.',19:'Zu Fuß, mit dem Auto oder dem Nahverkehr ans Ziel kommen.',20:'Den Stadtplan von Kairo ohne Internet öffnen.',21:'Eine deutsche Frage auf Arabisch zeigen.',22:'Die Kamera auf den arabischen Text richten und die Übersetzung lesen.',23:'Deutsch und Arabisch ohne mobile Daten nutzen.',
-25:'Restaurants und Ausflüge anhand von Bewertungen vergleichen.',26:'Sprache, Abholung und Treffpunkt vor der Buchung prüfen.',27:'Museen und historische Orte im offiziellen Tourismusportal entdecken.',
+38:'Königliche Mumien, Eintrittskarten und Anfahrt nach Fustat.',25:'Restaurants und Ausflüge anhand von Bewertungen vergleichen.',26:'Sprache, Abholung und Treffpunkt vor der Buchung prüfen.',27:'Museen und historische Orte im offiziellen Tourismusportal entdecken.',
 28:'Fragen per Foto, Stimme oder Text stellen.',29:'Die KI nach sichtbaren Zeichen und ihrer Bedeutung fragen.',30:'Euch vor Ort eine Geschichte erzählen lassen.',31:'Mit Beispielfragen Details entdecken und Funde zeitlich einordnen.',32:'Gespräche führen, den Tag planen und Erinnerungen festhalten.',33:'Der KI einmal eure Interessen nennen und unterwegs weiterfragen.',
 '34-0':'Beträge in Euro umrechnen und Trinkgeld einschätzen.','34-2':'Einen Richtwert für kurze Fahrten finden.','34-4':'Vor der Fahrt oder dem Kauf einen Preis absprechen.','34-6':'Rettungsdienst, Polizei oder Touristenpolizei anrufen.',
 35:'Apps, Tickets, Gepäck und Notfallkontakte vor der Abreise prüfen.',36:'Offizielle Seiten zu Ägypten, Museen und Apps aufrufen.',37:'Direkt zu den Anbietern für Fahrten, Ausflüge und Essen gelangen.'}
 function menuRows(g){
  const n=coords[g]
- if(n===25)return [25,26,27].map(j=>[j,pages[j][0]])
+ if(n===25)return [38,25,26,27].map(j=>[j,pages[j][0]])
  if(n===18)return [[18,"Google Maps"],[21,"Google Übersetzer"]]
  return [14,34].includes(n)?pages[n][1].flatMap(([k,t],i)=>['h','help'].includes(k)?[[n+'-'+i,k==='help'?'Notrufnummern':t]]:[]):sections(g).map(j=>[j,label(j)])
 }
@@ -272,7 +272,15 @@ function transitPage(){
  <div class="actions route"><a href="#15" onclick="window.scrollTo(0,0)">Zum Seitenanfang</a><a class="active" href="#kapitel-5">Weiter · Google für Reisen nutzen →</a></div>
  <footer>${pdf}<p id="status"></p></footer></div></div>`
 }
+pages[38]=['Nationalmuseum der ägyptischen Zivilisation (NMEC)',[]]
 function culturePage(n){
+ if(n===38)return `<div class="wrap reading internet">${returnBar('kapitel-6')}<div class="content">
+ <div class="context"><h1>${pages[38][0]}</h1><button id="mark" onclick="mark(38)"></button></div>
+ <article class="tutorial"><p>Das Museum liegt in Fustat am See Ain El-Sira. Gebt bei Uber „National Museum of Egyptian Civilization“ ein. Das Große Ägyptische Museum bei den Pyramiden von Gizeh ist ein anderes Ziel.</p>
+ <div class="actions">${ext('https://nmec.gov.eg/','Offizielle Museumsseite')}${ext('https://egymonuments.com/nmec/tickets','Tickets kaufen')}${ext('https://www.google.com/maps/search/?api=1&query=National%20Museum%20of%20Egyptian%20Civilization%20Fustat%20Cairo','In Google Maps öffnen')}</div>
+ <h2>Was lohnt sich besonders?</h2><p>Beginnt in der Hauptgalerie mit einem Überblick über die Geschichte Ägyptens. Besucht anschließend die Galerie der königlichen Mumien. Wer sich für Stoffe und Kleidung interessiert, findet dafür eine eigene Textilgalerie.</p></article>
+ <footer>${pdf}<p id="status"></p></footer></div></div>`
+
  const [title,blocks]=pages[n]
  const [intro,...rest]=blocks
  const app=n===27?null:pages[5][1][n-24]
@@ -379,7 +387,7 @@ else if(n>=18&&n<=23){
  if(state.saved.some(v=>v>start&&v<=start+2)){state.saved=[...new Set(state.saved.map(v=>v>start&&v<=start+2?start:v))];save()}
  bookmark(start)
 }
-else if(n>=25&&n<=27){main.innerHTML=culturePage(n);bookmark(n)}
+else if(n===38||(n>=25&&n<=27)){main.innerHTML=culturePage(n);bookmark(n)}
 else if(n===15){
  main.innerHTML=transitPage()
 
