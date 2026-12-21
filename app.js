@@ -114,7 +114,7 @@ function directory(c,g){
  return `<section class="topic" id="topic${g}"><h3><button type="button" class="chapter" data-topic="${g}" aria-controls="rows${g}" aria-expanded="false" onclick="expandTopic(this)"><span class="badge">${icon(symbols[g],23)}</span><strong>${c[0]}</strong></button></h3><div class="rows" id="rows${g}" hidden>${[14,34].includes(coords[g])?contents(coords[g],undefined,'home'+g):rows.map(([j,t])=>`<a href="#${j}"><span><strong>${t}</strong></span></a>`).join('')}</div></section>`
 }
 function expandTopic(button){
- location.hash=button.getAttribute('aria-expanded')==='true'?'start':'kapitel-'+button.dataset.topic
+ location.hash=button.getAttribute('aria-expanded')==='true'?(button.dataset.topic==='3'?'mobil':'start'):'kapitel-'+button.dataset.topic
 }
 function parts(n){
  const named={35:{0:'Apps und Karten prüfen',4:'Internet und Tickets vorbereiten',6:'Gepäck und Notfallkontakte prüfen'},36:{1:'Uber und Google',5:'Mobilfunk',7:'Eintrittskarten und Reiseinfos',10:'Deutsche Behörden',12:'KI und Gepäck'},37:{0:'Fahrdienste',4:'Metro und Bus',9:'Fernbus und Bahn',11:'Essen und Ausflüge'},33:{1:'Text für den ersten Chat'}}
@@ -182,7 +182,7 @@ function uberPage(){
  const [title,blocks]=pages[n]
  return `<h2 id="uber${n}">${title}</h2>`+blocks.map((b,i)=>n===10&&i===0?'':block(b,i).replace(' class=', ' id="uber'+n+'-'+i+'" class=')).join('')
  }).join('')
- return `<div class="wrap reading internet">${returnBar('start').replace(/<a [^>]+>.*?<\/a>/,'')}<div class="content">
+ return `<div class="wrap reading internet">${returnBar('mobil').replace('Zurück zum Menü','Mobil in Kairo')}<div class="content">
  <div class="context"><h1><img src="icons/uber.png" alt="" width="38" height="38" style="border-radius:9px;vertical-align:middle;margin-right:10px">Uber</h1><button id="mark" onclick="mark(10)"></button></div>
  <article class="tutorial">${block(pages[10][1][0],0)}${content}</article>
  <div class="actions route"><a class="active" href="#14">Nächstes Kapitel · Alternative Fahrdienste →</a></div>
@@ -251,7 +251,7 @@ function transitPage(){
  const section=(start,end)=>transit.slice(start,end).map((b,i)=>block(b,start+i)).join('')
  const [intro,info,...planning]=pages[15][1]
  const steps=(blocks,n)=>blocks.map((b,i)=>block(b,i).replace(' class=', ' id="metro'+n+'-'+i+'" class=')).join('')
- return `<div class="wrap reading internet">${returnBar('start').replace(/<a [^>]+>.*?<\/a>/,'')}<div class="content">
+ return `<div class="wrap reading internet">${returnBar('mobil').replace('Zurück zum Menü','Mobil in Kairo')}<div class="content">
  <div class="context"><h1>ÖPNV</h1><button id="mark" onclick="mark(15)"></button></div>
  <article class="tutorial transit">
  <p>Hier könnt ihr eine Fahrt mit der Metro oder dem Bus in Kairo planen. Für Ausflüge in andere Städte findet ihr weiter unten Fernbusse und Züge.</p>
@@ -436,7 +436,9 @@ if(h==='kapitel-5'){
  window.scrollTo(0,0)
  return
 }
-if(home)main.innerHTML=(category?'<div class="wrap returnHome">'+returnBar('start')+'</div>':'')+`<section class="hero"><div class="wrap"><div class="eyebrow">Ägypten &nbsp;·&nbsp; Januar 2027</div><h1>Kairo</h1><p>Für Mama und Papa</p></div></section><section class="wrap"><div class="line"><h2>Kapitel</h2><a class="muted" href="#34-6">${icon('LifeBuoy',19)} Hilfe im Notfall</a></div><div class="grid directory" id="topics">${todayLink}${chapters.map(directory).join('')}</div><footer>${pdf}<p id="status" class="muted"></p></footer></section>`
+const mobility=h==='mobil'||category==='3'
+if(mobility)main.innerHTML=`<section class="wrap reader"><div class="returnBar"><a href="#start">← Zur Startseite</a></div><h1>Mobil in Kairo</h1><div class="grid directory" id="topics">${[2,3,4].map(i=>directory(chapters[i],i)).join('')}</div><footer><p id="status" class="muted"></p></footer></section>`
+else if(home)main.innerHTML=(category?'<div class="wrap returnHome">'+returnBar('start')+'</div>':'')+`<section class="hero"><div class="wrap"><div class="eyebrow">Ägypten &nbsp;·&nbsp; Januar 2027</div><h1>Kairo</h1><p>Für Mama und Papa</p></div></section><section class="wrap"><div class="line"><h2>Kapitel</h2><a class="muted" href="#34-6">${icon('LifeBuoy',19)} Hilfe im Notfall</a></div><div class="grid directory" id="topics">${todayLink}${chapters.map((c,i)=>i===2?directory(['Mobil in Kairo'],2).replace('href="#10"','href="#mobil"'):[3,4].includes(i)?'':directory(c,i)).join('')}</div><footer>${pdf}<p id="status" class="muted"></p></footer></section>`
 else if(saved)main.innerHTML='<div class="wrap reader"><h1>Gemerkt</h1><div class="grid">'+(state.saved.filter(j=>pages[j]).map(result).join('')||'<p>Tippt in einem Abschnitt auf „Merken“, um ihn hier wiederzufinden.</p><a class="call" href="#start">Zu den Kapiteln</a>')+'</div></div>'
 else if(n>=18&&n<=23){
  const start=n<21?18:21
@@ -476,7 +478,7 @@ if(g===7){
 }
 bookmark(n);if(n==35)progress()
 }
-if($('#status'))$('#status').textContent=offlineText;document.title=(home?'Kairo':saved?'Gemerkt':n===10?'Uber':n===15?'ÖPNV':n>=18&&n<=20?'Google Maps':n>=21&&n<=23?'Google Übersetzer':pages[n][0])+' · Digital unterwegs';window.scrollTo(0,0)
+if($('#status'))$('#status').textContent=offlineText;document.title=(mobility?'Mobil in Kairo':home?'Kairo':saved?'Gemerkt':n===10?'Uber':n===15?'ÖPNV':n>=18&&n<=20?'Google Maps':n>=21&&n<=23?'Google Übersetzer':pages[n][0])+' · Digital unterwegs';window.scrollTo(0,0)
 if(home&&category&&chapters[category]){
  const b=$('#topic'+category+' button')
  b.setAttribute('aria-expanded','true')
