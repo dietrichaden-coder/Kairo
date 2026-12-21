@@ -80,7 +80,7 @@ case 'tip':return '<aside class="tip">'+t+'</aside>'
 case 'img':return `<button class="pic" aria-label="Abbildung vergrößern" onclick="enlarge(this)"><img src="${t}" alt="${a.replaceAll('"','&quot;')}"><span>${icon('ZoomIn')}</span></button>`
 case 'quote':return '<blockquote><div>'+t.replace(/^„|“$/g,'')+'</div><button class="copy" onclick="copyText(this)">'+icon('Copy',18)+' Kopieren</button></blockquote>'
 case 'app':return `<div class="store"><img alt="" src="icons/${k}.png"><div><b>${t}</b><br>${a}</div><div class="actions">${ext(u,k==='metro'?'Metro Misr öffnen':'Im App Store öffnen')}</div></div>`
-case 'link':return '<div class="external">'+ext(a,t)+'</div>'
+case 'link':return '<div class="external">'+ext(a,t)+'</div>'+(t.startsWith('Pyramiden von Gizeh')?rideBox('Giza Pyramids Visitor Center, Cairo-Fayoum Road, Giza, Egypt',true):t.startsWith('Grand Egyptian Museum')?rideBox(gemRide,true):'')
 case 'help':return '<h3 id="part'+i+'">Hilfe im Notfall</h3><div class="numbers">'+t.split(' · ').map(x=>{
  const num=x.slice(-3),name=x.slice(0,-4)
  return `<div class="numberRow"><div><strong>${name}</strong><b>${num}</b></div><a href="tel:${num}" target="_top" aria-label="${name} unter ${num} anrufen">${icon('Phone',19)} Anrufen</a></div>`
@@ -276,6 +276,11 @@ pages[38]=['Nationalmuseum der ägyptischen Zivilisation (NMEC)',[]]
 pages[39]=['Grand Egyptian Museum (GEM) in Gizeh',[]]
 pages[40]=['Ägyptisches Museum am Tahrir-Platz',[]]
 pages[41]=['Kirchen und Moscheen',[]]
+const gemRide='Grand Egyptian Museum, Giza, Egypt'
+function rideBox(address,fold=false){
+ const box=`<div class="rideBox"><strong>Uber-Adresse</strong><div class="rideText">${address}</div><button type="button" class="copy" aria-live="polite" onclick="copyText(this)">${icon('Copy',18)} Kopieren</button><small>In Uber bei „Wohin?“ einfügen und den Zielpunkt auf der Karte prüfen.</small></div>`
+ return fold?'<details class="rideFold"><summary>Uber-Adresse anzeigen</summary>'+box+'</details>':box
+}
 function sacredPlaces(){
  const places=[
  ['Koptische Kirchen',[
@@ -291,7 +296,7 @@ function sacredPlaces(){
  ['Islamisches Kairo','Al-Azhar-Moschee','Al Azhar Mosque','Die Moschee ist eng mit der Geschichte der islamischen Gelehrsamkeit verbunden. Achtet auf die unterschiedlichen Formen der Minarette.'],
  ['Al-Qata’i · nahe Sayyida Zeinab','Ibn-Tulun-Moschee','Mosque of Ibn Tulun','Besonders auffällig sind der weite Innenhof, die langen Arkaden und das Minarett mit seiner außen verlaufenden Wendeltreppe.']]]
  ]
- const row=([area,title,query,info])=>`<details><summary><small>${area}</small>${title}</summary><p>${info}</p><div class="external">${ext('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query+', Cairo, Egypt'),'In Google Maps öffnen')}</div></details>`
+ const row=([area,title,query,info])=>`<details><summary><small>${area}</small>${title}</summary>${rideBox(query==='Muhammad Ali Mosque Citadel'?'Cairo Citadel, Salah El Din Citadel Entrance, Cairo, Egypt':query.replace(/ Cairo$/,'')+', Cairo, Egypt')}<p>${info}</p><div class="external">${ext('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query+', Cairo, Egypt'),'In Google Maps öffnen')}</div></details>`
  return `<div class="wrap reading internet">${returnBar('kapitel-6')}<div class="content">
  <div class="context"><h1>Kirchen und Moscheen</h1><button id="mark" onclick="mark(41)"></button></div>
  <article class="tutorial holy"><p>Für einen kurzen Rundgang in Alt-Kairo bieten sich die ersten drei Kirchen an. Tippt auf einen Namen für Besuchstipps und die Karte.</p>
@@ -300,14 +305,14 @@ function sacredPlaces(){
  <footer>${pdf}<p id="status"></p></footer></div></div>`
 }
 pages[42]=['Museen',[]]
-const museumInfo={38:()=>`<p>Das Museum liegt in Fustat am See Ain El-Sira. Gebt bei Uber „National Museum of Egyptian Civilization“ ein. Das Große Ägyptische Museum bei den Pyramiden von Gizeh ist ein anderes Ziel.</p>
+const museumInfo={38:(fold=false)=>`${rideBox('National Museum of Egyptian Civilization, Fustat, Cairo, Egypt',fold)}<p>Das Museum liegt in Fustat am See Ain El-Sira. Das Große Ägyptische Museum bei den Pyramiden von Gizeh ist ein anderes Ziel.</p>
  <div class="actions">${ext('https://nmec.gov.eg/','Offizielle Museumsseite')}${ext('https://egymonuments.com/nmec/tickets','Tickets kaufen')}${ext('https://www.google.com/maps/search/?api=1&query=National%20Museum%20of%20Egyptian%20Civilization%20Fustat%20Cairo','In Google Maps öffnen')}</div>
  <h2>Was lohnt sich besonders?</h2><p>Beginnt in der Hauptgalerie mit einem Überblick über die Geschichte Ägyptens. Besucht anschließend die Galerie der königlichen Mumien. Wer sich für Stoffe und Kleidung interessiert, findet dafür eine eigene Textilgalerie.</p>`,
-39:()=>`<p>Das Große Ägyptische Museum liegt bei den Pyramiden von Gizeh. Gebt bei Uber „Grand Egyptian Museum“ ein und prüft, ob das Ziel in Gizeh liegt. Das Nationalmuseum der ägyptischen Zivilisation (NMEC) liegt in Fustat.</p>
+39:(fold=false)=>`${rideBox(gemRide,fold)}<p>Das Große Ägyptische Museum liegt bei den Pyramiden von Gizeh. Das Nationalmuseum der ägyptischen Zivilisation (NMEC) liegt in Fustat.</p>
  <div class="actions">${ext('https://tickets.gem.eg/','Öffnungszeiten und offizielle Tickets')}${ext('https://www.google.com/maps/search/?api=1&query=Grand%20Egyptian%20Museum%20Giza%20Egypt','In Google Maps öffnen')}</div>
  <h2>Was lohnt sich besonders?</h2><p>Wenn ihr euch auf zwei Stationen konzentrieren möchtet, beginnt mit den Galerien zu Tutanchamun. Gönnt euch danach eine Pause und besucht das Museum der Boote des Pharaos Cheops.</p>
  <h2>Vor dem Besuch</h2><p>Tippt auf der offiziellen Seite auf „Book Tickets“. Wählt den Besuchstag und die Einlasszeit aus. Speichert die Eintrittskarten vor der Abfahrt auf dem iPhone, damit ihr sie auch ohne Internet zeigen könnt.</p>`,
-40:()=>`<p>Gebt bei Uber „The Egyptian Museum, Tahrir Square“ ein. Prüft vor der Buchung, ob das Ziel am Tahrir-Platz in der Innenstadt von Kairo liegt. Die beiden anderen Museen liegen in Gizeh und Fustat.</p>
+40:(fold=false)=>`${rideBox('The Egyptian Museum, Tahrir Square, Cairo, Egypt',fold)}<p>Prüft vor der Buchung, ob das Ziel am Tahrir-Platz in der Innenstadt von Kairo liegt. Die beiden anderen Museen liegen in Gizeh und Fustat.</p>
  <div class="actions">${ext('https://egyptianmuseumcairo.eg/ticket-opening-hours/','Öffnungszeiten und Eintrittspreise')}${ext('https://egymonuments.com/locations/details/EgyptianMuseum','Tickets kaufen')}${ext('https://www.google.com/maps/search/?api=1&query=The%20Egyptian%20Museum%20Tahrir%20Square%20Cairo','In Google Maps öffnen')}</div>
  <h2>Ein Tipp für euren Rundgang</h2><p>Fragt am Eingang nach der Narmer-Palette. Schaut euch die Krone des Königs auf beiden Seiten der Steintafel an. Auf der einen Seite trägt er die Krone Oberägyptens, auf der anderen die Unterägyptens. Deshalb wird die Darstellung oft als Hinweis auf die Vereinigung der beiden Landesteile gedeutet.</p>
  <div class="external">${ext('https://egyptianmuseumcairo.eg/artefacts/narmer-palette-collection/','Die Narmer-Palette auf der Museumsseite')}</div>`}
@@ -325,17 +330,17 @@ function culturePage(n){
 
  if(n===40)return `<div class="wrap reading internet">${returnBar('42')}<div class="content">
  <div class="context"><h1>${pages[40][0]}</h1><button id="mark" onclick="mark(40)"></button></div>
- <article class="tutorial">${museumInfo[40]()}</article>
+ <article class="tutorial">${museumInfo[40](true)}</article>
  <footer>${pdf}<p id="status"></p></footer></div></div>`
 
  if(n===39)return `<div class="wrap reading internet">${returnBar('42')}<div class="content">
  <div class="context"><h1>${pages[39][0]}</h1><button id="mark" onclick="mark(39)"></button></div>
- <article class="tutorial">${museumInfo[39]()}</article>
+ <article class="tutorial">${museumInfo[39](true)}</article>
  <footer>${pdf}<p id="status"></p></footer></div></div>`
 
  if(n===38)return `<div class="wrap reading internet">${returnBar('42')}<div class="content">
  <div class="context"><h1>${pages[38][0]}</h1><button id="mark" onclick="mark(38)"></button></div>
- <article class="tutorial">${museumInfo[38]()}</article>
+ <article class="tutorial">${museumInfo[38](true)}</article>
  <footer>${pdf}<p id="status"></p></footer></div></div>`
 
  const [title,blocks]=pages[n]

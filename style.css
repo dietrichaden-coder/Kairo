@@ -141,3 +141,10 @@ dialog .close{min-width:44px;min-height:44px}
 .holy summary:after{content:"+";position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:1.45rem;color:var(--sea)}
 .holy details[open] summary:after{content:"−"}
 .holy details[open]{padding-bottom:12px}
+
+.rideBox{margin:8px 0 16px;padding:14px;background:#e6f4ee;color:var(--ink);border-radius:14px;line-height:1.45}
+.rideBox strong{color:var(--sea)}
+.rideText{margin-top:5px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.rideBox .copy{background:white;min-height:46px;font-size:1em}
+.rideBox small{display:block;margin-top:10px;font-size:.95em}
+.rideFold summary{padding:12px 0;cursor:pointer;font-weight:600;color:var(--sea)}
