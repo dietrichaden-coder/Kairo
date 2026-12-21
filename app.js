@@ -207,7 +207,7 @@ function everydayPage(item){
  const rows=pages[34][1]
  if(item){
  const [id,key,name]=item
- const body=id===6?'<p><strong>In Ägypten ohne Vorwahl wählen.</strong> Wenn sich beim Tippen nichts öffnet, gebt die drei Ziffern in der Telefon-App über den Ziffernblock ein.</p>'+block(rows[6],6).replace(/<h3.*?<\/h3>/,'')+'<aside class="tip"><strong>Keine Verbindung?</strong> Bittet sofort jemanden vor Ort oder die Hotelrezeption, für euch anzurufen. Eine reine Daten-eSIM bietet keine normale Telefonie. Bei einer deutschen SIM hängt die Erreichbarkeit von Kurznummern vom Netz ab.</aside>'+medicalList+block(rows[7],7)+block(rows[8],8):block(rows[id+1],id+1)
+ const body=id===6?'<p><strong>In Ägypten ohne Vorwahl wählen.</strong> Wenn sich beim Tippen nichts öffnet, gebt die drei Ziffern in der Telefon-App über den Ziffernblock ein.</p>'+block(rows[6],6).replace(/<h3.*?<\/h3>/,'')+medicalList+block(rows[7],7)+block(rows[8],8):block(rows[id+1],id+1)
  return `<div class="wrap reading internet">${returnBar('34')}<div class="content"><h1>${name}</h1><article class="everyText">${body}</article><div class="actions route"><a href="#34">← Alltag und Sicherheit</a></div></div></div>`
  }
  const cards=items=>`<div class="googleChoices">${items.map(([id,key,title,desc])=>`<a href="#34-${id}"><span class="aiIcon">${icon(key,24)}</span><span><strong>${title}</strong><small>${desc}</small></span></a>`).join('')}</div>`
