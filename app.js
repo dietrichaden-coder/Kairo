@@ -6,7 +6,7 @@ function zoom(){document.documentElement.style.fontSize=state.big?'119%':'100%';
 zoom();$('#size').onclick=()=>{state.big=!state.big;save();zoom()}
 $('.close').innerHTML=icon('X')
 const card=(i,n=coords[i],title=chapters[i][0],desc=chapters[i][2])=>`<a class="chapter" data-topic="${i}" href="#${n}"><span class="badge">${icon(symbols[i],26)}</span><span class="summary"><strong>${title}</strong><small>${desc}</small></span><i>${String(i+1).padStart(2,"0")}</i></a>`
-const result=n=>card(group(n),n,Number(n)===3?"Vorbereitung und App-Downloads":Number(n)===15?"ÖPNV · Metro, Busse und Fernverkehr":Number(n)===10?"Uber · Alle Schritte":Number(n)===18?"Google Maps":Number(n)===21?"Google Übersetzer":pages[n][0],([3,8,10,15,34,35].includes(Number(n))?chapters[group(n)][2]:chapters[group(n)][0]))
+const result=n=>card(group(n),n,Number(n)===3?"Vorbereitung und App-Downloads":Number(n)===15?"ÖPNV · Metro, Busse und Fernverkehr":Number(n)===10?"Uber · Alle Schritte":Number(n)===18?"Google Maps":Number(n)===21?"Google Übersetzer":pages[n][0],(group(n)===5?'Vorbereitung und App-Downloads':[3,8,10,15,34,35].includes(Number(n))?chapters[group(n)][2]:chapters[group(n)][0]))
 const pdf='<a href="Digitaler_Reisebegleiter_Kairo.pdf" target="_blank" rel="noopener">'+icon('Download',18)+' Reiseführer als PDF</a>'
 function enlarge(b){
  inside.innerHTML='<h2>Abbildung</h2><div class="zoomPicture" tabindex="0">'+b.querySelector('img').outerHTML+'</div>'
@@ -224,28 +224,6 @@ function aiOverview(){
  ${aiGroups.map(([title,items])=>`<section><h2>${title}</h2><div class="googleChoices">${items.map(([id,key,desc])=>`<a href="#${id}"><span class="aiIcon">${icon(key,24)}</span><span><strong>${pages[id][0]}</strong><small>${desc}</small></span></a>`).join('')}</div></section>`).join('')}
  </div></div>`
 }
-function googleOverview(){
- const items=[['maps',18,'Google Maps','Orte speichern, Wege finden und Karten offline nutzen'],['translate',21,'Google Übersetzer','Gespräche, Schilder und Speisekarten übersetzen']]
- return `<div class="wrap reading internet">${returnBar('start').replace(/<a [^>]+>.*?<\/a>/,'')}<div class="content">
- <h1>Google für Reisen nutzen</h1>
- <p>Mit Google Maps findet ihr in Kairo den Weg vom Hotel zum Museum. Google Übersetzer hilft euch, auf Arabisch nach dem Eingang zu fragen oder eine Speisekarte zu lesen.</p>
- <div class="googleChoices">${items.map(([key,n,name,desc])=>`<a href="#${n}"><img width="42" height="42" alt="" src="icons/${key}.png"><span><strong>${name}</strong><small>${desc}</small></span></a>`).join('')}</div>
- </div></div>`
-}
-function googlePage(start){
- const maps=start===18
- const [,title,,key]=pages[4][1][maps?3:4]
- const content=[start,start+1,start+2].map(n=>{
- const [heading,blocks]=pages[n]
- const sub=n===start?(maps?'Hotel und Museum speichern':'Eine Frage übersetzen'):heading
- return `<h2 id="google${n}">${sub}</h2>`+blocks.map((b,i)=>n===start&&i===0?'':block(b,i).replace(' class=', ' id="google'+n+'-'+i+'" class=')).join('')
- }).join('')
- return `<div class="wrap reading internet">${returnBar('kapitel-5')}<div class="content">
- <div class="context"><h1><img src="icons/${key}.png" alt="" width="34" height="34" style="border-radius:8px;vertical-align:middle;margin-right:8px">${title}</h1><button id="mark" onclick="mark(${start})"></button></div>
- <article class="tutorial">${block(pages[start][1][0])}<div class="actions"><a href="#4-${maps?3:4}">${title} herunterladen</a></div>${content}</article>
- <div class="actions route">${maps?'<a class="active" href="#21">Weiter · Google Übersetzer →</a>':'<a href="#18">← Google Maps</a><a class="active" href="#kapitel-6">Nächstes Kapitel · Kultur und Tickets →</a>'}</div>
- <footer><a href="#kapitel-5">Zur Google-Übersicht</a>${pdf}<p id="status"></p></footer></div></div>`
-}
 function transitPage(){
  const transit=pages[17][1]
  const section=(start,end)=>transit.slice(start,end).map((b,i)=>block(b,start+i)).join('')
@@ -269,7 +247,7 @@ function transitPage(){
  ${section(5,10)}
  <div class="actions"><a href="#7-1">GoBus herunterladen</a><a href="#7-2">Bahn-App herunterladen</a></div>
  </article>
- <div class="actions route"><a href="#15" onclick="window.scrollTo(0,0)">Zum Seitenanfang</a><a class="active" href="#kapitel-5">Weiter · Google für Reisen nutzen →</a></div>
+ <div class="actions route"><a href="#15" onclick="window.scrollTo(0,0)">Zum Seitenanfang</a><a class="active" href="#kapitel-6">Weiter · Kultur und Tickets →</a></div>
  <footer>${pdf}<p id="status"></p></footer></div></div>`
 }
 pages[38]=['Nationalmuseum der ägyptischen Zivilisation (NMEC)',[]]
@@ -486,6 +464,7 @@ if(state.saved.some(v=>v===16||v===17||v===24)){state.saved=[...new Set(state.sa
 if(location.hash==='#kapitel-4')history.replaceState(null,'','#15')
 if(location.hash==='#kapitel-2')history.replaceState(null,'','#10')
 if(location.hash==='#kapitel-1')history.replaceState(null,'','#8')
+if(/^#(kapitel-5|1[89]|2[0-3])(?:-|$)/.test(location.hash))history.replaceState(null,'',/^#2[1-3]/.test(location.hash)?'#4-4':location.hash==='#kapitel-5'?'#3':'#4-3')
 modal.close();let h=location.hash.slice(1),n=Number(h.split('-')[0]),jump=h.split('-')[1],g=group(n),saved=h=='gemerkt',home=!pages[n]&&!saved,category=/^kapitel-([0-9]+)$/.exec(h)?.[1]
 $('nav').innerHTML=[['start','BookOpen','Kapitel'],['35','ListChecks','Checkliste'],['gemerkt','Bookmark','Gemerkt']].map(([l,s,t],i)=>`<a href="#${l}" class="${[!saved&&n!=35,n==35,saved][i]?'on':''}">${icon(s)}${t}</a>`).join('')
 if((n>=3&&n<=7)||h==='kapitel-0'){
@@ -521,22 +500,11 @@ if(h==='kapitel-7'){
  window.scrollTo(0,0)
  return
 }
-if(h==='kapitel-5'){
- main.innerHTML=googleOverview()
- document.title='Google für Reisen nutzen · Digital unterwegs'
- window.scrollTo(0,0)
- return
-}
 const mobility=h==='mobil'||category==='3'
 if(mobility)main.innerHTML=`<section class="wrap reader"><div class="returnBar"><a href="#start">← Zur Startseite</a></div><h1>Mobil in Kairo</h1><div class="grid directory" id="topics">${[2,3,4].map(i=>directory(chapters[i],i)).join('')}</div><footer><p id="status" class="muted"></p></footer></section>`
-else if(home)main.innerHTML=(category?'<div class="wrap returnHome">'+returnBar('start')+'</div>':'')+`<section class="hero"><div class="wrap"><div class="eyebrow">Ägypten &nbsp;·&nbsp; Januar 2027</div><h1>Kairo</h1><p>Für Mama und Papa</p></div></section><section class="wrap"><div class="line"><h2>Kapitel</h2><a class="muted" href="#34-6">${icon('LifeBuoy',19)} Hilfe im Notfall</a></div><div class="grid directory" id="topics">${todayLink}${chapters.map((c,i)=>i===2?directory(['Mobil in Kairo'],2).replace('href="#10"','href="#mobil"'):[3,4].includes(i)?'':directory(c,i)).join('')}</div><footer>${pdf}<p id="status" class="muted"></p></footer></section>`
+else if(home)main.innerHTML=(category?'<div class="wrap returnHome">'+returnBar('start')+'</div>':'')+`<section class="hero"><div class="wrap"><div class="eyebrow">Ägypten &nbsp;·&nbsp; Januar 2027</div><h1>Kairo</h1><p>Für Mama und Papa</p></div></section><section class="wrap"><div class="line"><h2>Kapitel</h2><a class="muted" href="#34-6">${icon('LifeBuoy',19)} Hilfe im Notfall</a></div><div class="grid directory" id="topics">${todayLink}${chapters.map((c,i)=>i===2?directory(['Mobil in Kairo'],2).replace('href="#10"','href="#mobil"'):[3,4,5].includes(i)?'':directory(c,i)).join('')}</div><footer>${pdf}<p id="status" class="muted"></p></footer></section>`
 else if(saved)main.innerHTML='<div class="wrap reader"><h1>Gemerkt</h1><div class="grid">'+(state.saved.filter(j=>pages[j]).map(result).join('')||'<p>Tippt in einem Abschnitt auf „Merken“, um ihn hier wiederzufinden.</p><a class="call" href="#start">Zu den Kapiteln</a>')+'</div></div>'
-else if(n>=18&&n<=23){
- const start=n<21?18:21
- main.innerHTML=googlePage(start)
- if(state.saved.some(v=>v>start&&v<=start+2)){state.saved=[...new Set(state.saved.map(v=>v>start&&v<=start+2?start:v))];save()}
- bookmark(start)
-}
+
 else if(aiOrder.includes(n)){main.innerHTML=aiLesson(n,jump);bookmark(n)}
 else if(n===43||n===42||n===41||n===40||n===39||n===38||(n>=25&&n<=27)){main.innerHTML=culturePage(n);bookmark(n)}
 else if(n===15){
@@ -562,7 +530,7 @@ const title=pages[n][0]
 main.innerHTML=`<div class="wrap reading">${n===17?returnBar(back).replace(/<a [^>]+>.*?<\/a>/,''):returnBar(back)}<div class="content">
 <div class="context"><span>${icon(symbols[g],19)} ${chapters[g][0]}</span><button id="mark" onclick="mark(${n})"></button></div>
 <h1>${title}</h1><article>${n==35?'<div id="progress"></div>':''}${contents(n,jump)}</article>
-<div class="actions route">${n===17?'<a href="#15">← Metro</a>':pos>1?'<a href="#'+(n-1)+'">← Voriger Abschnitt</a>':''}${n<37?'<a class="active" href="#'+(n===17?"kapitel-5":n+1)+'">'+(pos===list.length?'Nächstes Kapitel · '+(n===14?'ÖPNV':chapters[g+1][0]):'Weiter · '+pages[n+1][0])+' →</a>':'<a class="active" href="#start">Zur Startseite</a>'}</div>
+<div class="actions route">${n===17?'<a href="#15">← Metro</a>':pos>1?'<a href="#'+(n-1)+'">← Voriger Abschnitt</a>':''}${n<37?'<a class="active" href="#'+(n===17?"kapitel-6":n+1)+'">'+(pos===list.length?'Nächstes Kapitel · '+(n===14?'ÖPNV':n===17?'Kultur und Tickets':chapters[g+1][0]):'Weiter · '+pages[n+1][0])+' →</a>':'<a class="active" href="#start">Zur Startseite</a>'}</div>
 <footer>${dest?'<a href="#'+dest+'">App-Downloads</a>':''}${pdf}<p id="status"></p></footer></div></div>`
 bookmark(n);if(n==35)progress()
 }
@@ -577,10 +545,7 @@ if(n>=10&&n<=13){
  const target=/^\d+$/.test(jump)?$('#uber'+n+'-'+jump):null
  if(target||n>10)(target||$('#uber'+n)).scrollIntoView({block:'start'})
 }
-else if(n>=18&&n<=23){
- const target=jump&&/^\d+$/.test(jump)?$('#google'+n+'-'+jump):null
- if(target||![18,21].includes(n))(target||$('#google'+n)).scrollIntoView({block:'start'})
-}
+
 
 else if(n===15&&['metro','bus','fern'].includes(jump))$('#'+jump).scrollIntoView({block:'start'})
 else if(n===9)$('#holafly').scrollIntoView({block:'start'})
