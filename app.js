@@ -202,7 +202,22 @@ const everyday=[
  [2,'CarFront','Tuk-Tuk und Taxi','Kosten einer kurzen Fahrt einschätzen und mit Uber vergleichen'],
  [4,'Tag','Preise vereinbaren','Vor der Fahrt oder dem Kauf klären, was im Preis enthalten ist']
 ]
-const medicalList=`<section class="medicalList"><h2>Medizinische Versorgung</h2><p>Die Liste der Deutschen Botschaft enthält auch deutschsprachige Ärzte und ihre Telefonnummern.</p><div class="actions">${ext('https://kairo.diplo.de/resource/blob/1504366/022d148ef363a95ae7187e0234a84e16/medizinische-versorgung-in-kairo-data.pdf','Ärzteliste öffnen (PDF)')}</div><details class="quick"><summary>PDF offline mitnehmen</summary><p>Öffnet die Liste im WLAN. Tippt auf „Teilen“ und dann auf „In Dateien sichern“. Wählt „Auf meinem iPhone“ und tippt auf „Sichern“. Ihr findet die Liste anschließend in der App „Dateien“.</p></details></section>`
+const medicalList=`<section class="medicalList"><h2>Medizinische Versorgung</h2><p>Die Liste der Deutschen Botschaft enthält auch deutschsprachige Ärzte und ihre Telefonnummern.</p><div class="actions"><a id="medicalPDF" href="./Aerzteliste-Kairo.pdf" target="_blank" rel="noopener">Ärzteliste öffnen (PDF) ${icon('ExternalLink',16)}</a></div><small>Stand 17. Februar 2026 · <span role="status" id="medicalStatus">Offline-Speicher wird geprüft …</span></small></section>`
+var medicalURL
+async function checkMedical(){
+ const link=$('#medicalPDF'),status=$('#medicalStatus')
+ if(!link)return
+ try{
+ const url=new URL('./Aerzteliste-Kairo.pdf',location.href).href
+ const file=await caches.match(url)
+ if(!file?.ok)throw Error()
+ const blob=await file.blob()
+ if(blob.size!==154337||await blob.slice(0,5).text()!=='%PDF-')throw Error()
+ if(!medicalURL)medicalURL=URL.createObjectURL(blob.slice(0,blob.size,'application/pdf'))
+ link.href=medicalURL
+ status.textContent='Offline verfügbar'
+ }catch{status.textContent='Offline-Speicherung noch nicht bestätigt. Bitte im WLAN öffnen.'}
+}
 function everydayPage(item){
  const rows=pages[34][1]
  if(item){
@@ -490,6 +505,7 @@ if(n===35||h==='kapitel-9'){
 if(n===34||h==='kapitel-8'){
  const item=everyday.find(row=>String(row[0])===jump)
  main.innerHTML=everydayPage(item)
+ if(item?.[0]===6)checkMedical()
  if(!item)bookmark(34)
  document.title=(item?item[2]:pages[34][0])+' · Digital unterwegs'
  window.scrollTo(0,0)
@@ -573,10 +589,11 @@ async function checkOffline(){
  let complete=false
  for(const name of names){
  const cache=await caches.open(name)
- const matches=await Promise.all(['./','app.js','guide.js','style.css','Digitaler_Reisebegleiter_Kairo.pdf'].map(path=>cache.match(new URL(path,base).href)))
+ const matches=await Promise.all(['./','app.js','guide.js','style.css','Digitaler_Reisebegleiter_Kairo.pdf','Aerzteliste-Kairo.pdf'].map(path=>cache.match(new URL(path,base).href)))
  if(matches.every(Boolean)){complete=true;break}
  }
  if(!complete)throw Error()
+ await checkMedical()
  offlineStatus('Reiseführer offline verfügbar. Für externe Links und ein neues Briefing braucht ihr Internet.')
  }catch{offlineStatus('Offline-Zugriff nicht bestätigt. Öffnet die App vor der Reise noch einmal im WLAN.')}
 }
