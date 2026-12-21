@@ -1,2 +1,2 @@
 # Kairo
-Digital unterwegs in Kario
+Digital unterwegs in Kairo
