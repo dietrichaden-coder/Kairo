@@ -160,3 +160,9 @@ dialog .close{min-width:44px;min-height:44px}
 #quizEgypt .qFeedback p{margin:6px 0 0}
 #quizEgypt progress{width:100%;accent-color:var(--sea);display:block;height:10px;margin-top:8px}
 #quizEgypt summary{font-size:1.12rem}
+
+@media (max-width: 650px) {
+ .topic .chapter.direct strong,.returnBar a,.downloadItem a,.downloadItem p,.qChoice span,.numberRow strong,.context h1{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+ .downloadItem a,.returnBar a{max-width:100%}
+ .topic .chapter.direct .badge,.qChoice b{flex-shrink:0}
+}
