@@ -288,6 +288,18 @@ async function copyRide(btn){
  clearTimeout(btn.resetRide)
  btn.resetRide=setTimeout(()=>btn.innerHTML='Uber '+icon('Copy',18),1600)
 }
+function audioGuide(jump){
+ const blocks=pages[30][1]
+ const examples=[[6,'Cheops-Pyramide'],[8,'Im Museum'],[10,'Inschrift entziffern']]
+ return `<div class="wrap reading internet">${returnBar('kapitel-7').replace('Zurück zum Menü','Mit KI auf Reisen')}<div class="content">
+ <div class="context"><h1>KI als Audioguide</h1><button id="mark" onclick="mark(30)"></button></div>
+ <article class="tutorial holy"><h2 id="part1">So startet ihr</h2>
+ <ol><li>Öffnet euren Reisechat in ChatGPT und tippt auf das Sprachsymbol.</li><li>Erlaubt bei Bedarf den Mikrofonzugriff und wählt eine Stimme.</li><li>Stellt eure Frage auf Deutsch. Ihr könnt jederzeit nachfragen.</li></ol>
+ <h2 id="part5">Beispielfragen</h2>
+ ${examples.map(([i,title])=>`<details name="audioExample" id="part${i}" ${Number(jump)===i?'open':''}><summary>${title}</summary>${i===6?'':'<p>Fügt zuerst das Foto im Chat ein.</p>'}${block(blocks[i+1],i+1)}</details>`).join('')}
+ <p>Im Museum am besten Kopfhörer nutzen. Die Nutzungsdauer des Sprachmodus kann begrenzt sein.</p>
+ ${block(blocks[12],12)}</article><footer><a href="#3">App-Downloads</a>${pdf}<p id="status"></p></footer></div></div>`
+}
 function sacredPlaces(){
  const places=[
  ['Koptische Kirchen',[
@@ -458,6 +470,7 @@ else if(n>=18&&n<=23){
  if(state.saved.some(v=>v>start&&v<=start+2)){state.saved=[...new Set(state.saved.map(v=>v>start&&v<=start+2?start:v))];save()}
  bookmark(start)
 }
+else if(n===30){main.innerHTML=audioGuide(jump);bookmark(30)}
 else if(n===42||n===41||n===40||n===39||n===38||(n>=25&&n<=27)){main.innerHTML=culturePage(n);bookmark(n)}
 else if(n===15){
  main.innerHTML=transitPage()
