@@ -1,13 +1,26 @@
 {
-  "date": "2026-12-21",
-  "weather": "Für Kairo erwartet der ägyptische Wetterdienst 11 bis 21 °C. Weather2Travel rechnet mit 0 mm Regen. Nehmt für den Abend eine Jacke mit.",
+  "date": "2026-12-22",
+  "weather": "Kairo: 13 bis 24 °C laut ägyptischem Wetterdienst (Al-Masry Al-Youm, 21.12.). Regen ist laut Met Office sehr unwahrscheinlich (unter 5 %). Nehmt eine leichte Jacke für den Abend und Wasser für Ausflüge mit. Quellen: https://www.almasryalyoum.com/news/details/4444630 und https://weather.metoffice.gov.uk/forecast/stq5p7fud?new-design=false",
   "news": [
     {
-      "title": "Bis Weihnachten wird es wärmer",
-      "text": "20. Dezember 2026 · Der ägyptische Wetterdienst erwartet bis Freitag in weiten Teilen Ägyptens allmählich steigende Temperaturen.",
-      "source": "Egypt Independent",
-      "url": "https://www.egyptindependent.com/temperatures-to-reach-29c-this-winter-egyptian-meteorology-authority-reveals/"
+      "title": "Königliche Sarkophage in Sakkara entdeckt",
+      "text": "21. Dezember 2026 · Drei Sarkophage werden mit einem Sohn Ramses’ II. und dessen Mutter in Verbindung gebracht. Die archäologischen Untersuchungen dauern an.",
+      "source": "Ahram Online",
+      "url": "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=586390"
+    },
+    {
+      "title": "Europäische Delegation in Kairo",
+      "text": "21. Dezember 2026 · Ägyptens Außenminister empfing Abgeordnete des Europäischen Parlaments. Themen waren regionale Krisen, Wasserversorgung und die Beziehungen zur EU.",
+      "source": "Ahram Online",
+      "url": "https://english.ahram.org.eg/NewsContentP/1/586439/Egypt/Egypt-FM-discusses-Gaza,-Sudan-and-water-security-.aspx"
     }
   ],
-  "safety": []
+  "safety": [
+    {
+      "title": "Morgennebel auf Straßen im Großraum Kairo",
+      "text": "Der ägyptische Wetterdienst warnt für die kommenden Tage vor örtlich dichtem Nebel zwischen 3 und 9 Uhr. Frühe Autofahrten möglichst verschieben, bei schlechter Sicht mehr Zeit einplanen.",
+      "source": "Al-Masry Al-Youm / ägyptischer Wetterdienst, 21.12.2026",
+      "url": "https://www.almasryalyoum.com/news/details/4444630"
+    }
+  ]
 }
