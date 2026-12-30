@@ -412,6 +412,28 @@ function culturePage(n){
 }
 paths.Today='<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 3h3"/>'
 const todayLink='<section class="topic"><h3><a href="#aktuell" class="chapter direct"><span class="badge">'+icon('Today',23)+'</span><strong>Aktuelles</strong></a></h3></section>'
+
+paths.Hotel='<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h3m4 0h3M7 11h3m4 0h3m-7 10v-6h4v6"/>'
+const hotelName='Steigenberger Pyramids Hotel'
+const hotelAddress='Pyramids, Cairo - Alexandria Desert Rd, Kafr Nassar, Al Haram, Giza Governorate 3515011, Egypt'
+const hotelDestination=hotelName+', '+hotelAddress
+const hotelLink='<section class="topic"><h3><a href="#hotel" class="chapter direct"><span class="badge">'+icon('Hotel',23)+'</span><strong>Unser Hotel</strong></a></h3></section>'
+function hotelPage(){
+ const maps='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(hotelDestination)
+ return `<div class="wrap reading internet"><div class="returnBar"><a href="#start">← Zur Startseite</a></div><div class="content">
+ <h1>Unser Hotel</h1>
+ <article class="tutorial">
+ <h2>${hotelName}</h2>
+ <p>5-Sterne-Hotel in Gizeh</p>
+ <h3>Adresse</h3>
+ <blockquote><div>${hotelName}<br>Pyramids, Cairo - Alexandria Desert Rd<br>Kafr Nassar, Al Haram<br>Giza Governorate 3515011<br>Egypt</div><button type="button" class="copy" onclick="copyText(this)">${icon('Copy',18)} Adresse kopieren</button></blockquote>
+ <h3>Zurück zum Hotel</h3>
+ <div class="actions">${ext(maps,'Google Maps · Route zum Hotel')}${rideBox(hotelDestination)}</div>
+ <p>Tippt auf „Uber“, um die Hoteladresse zu kopieren, und fügt sie in Uber als Ziel ein. Kontrolliert vor der Fahrt, dass das Steigenberger Pyramids Hotel in Gizeh ausgewählt ist.</p>
+ <div class="actions">${ext('https://m.uber.com/','Uber öffnen')}</div>
+ </article>
+ <div class="actions route"><a href="#start">Zur Startseite</a></div></div></div>`
+}
 const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function cairoDate(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Cairo'}).format(new Date())}
 async function daily(){
@@ -521,6 +543,7 @@ if(/^#(kapitel-5|1[89]|2[0-3])(?:-|$)/.test(location.hash))history.replaceState(
 modal.close();let h=location.hash.slice(1),n=Number(h.split('-')[0]),jump=h.split('-')[1],g=group(n),saved=h=='gemerkt',home=!pages[n]&&!saved,category=/^kapitel-([0-9]+)$/.exec(h)?.[1]
 $('nav').innerHTML=[['start','BookOpen','Kapitel'],['gemerkt','Bookmark','Gemerkt']].map(([l,s,t],i)=>`<a href="#${l}" class="${[!saved,saved][i]?'on':''}">${icon(s)}${t}</a>`).join('')
 if(h==='quiz'){quizPage();window.scrollTo(0,0);return}
+if(h==='hotel'){main.innerHTML=hotelPage();document.title='Unser Hotel · Digital unterwegs';window.scrollTo(0,0);return}
 if((n>=3&&n<=7)||h==='kapitel-0'){
  if(state.saved.some(x=>x>=4&&x<=7)){state.saved=[...new Set(state.saved.map(x=>x>=4&&x<=7?3:x))];save()}
  main.innerHTML=downloadsPage()
@@ -549,7 +572,7 @@ if(h==='kapitel-7'){
 }
 const mobility=h==='mobil'||category==='3'
 if(mobility)main.innerHTML=`<section class="wrap reader"><div class="returnBar"><a href="#start">← Zur Startseite</a></div><h1>Mobil in Kairo</h1><div class="grid directory" id="topics">${[2,3,4].map(i=>directory(chapters[i],i)).join('')}</div><footer><p id="status" class="muted"></p></footer></section>`
-else if(home)main.innerHTML=(category?'<div class="wrap returnHome">'+returnBar('start')+'</div>':'')+`<section class="hero"><div class="wrap"><div class="eyebrow">Ägypten &nbsp;·&nbsp; Januar 2027</div><h1>Kairo</h1><p>Für Mama und Papa</p></div></section><section class="wrap"><div class="line"><h2>Kapitel</h2><a class="muted" href="#34-6">${icon('LifeBuoy',19)} Hilfe im Notfall</a></div><div class="grid directory" id="topics">${todayLink}${chapters.map((c,i)=>i===2?directory(['Mobil in Kairo'],2).replace('href="#10"','href="#mobil"'):[3,4,5,8,9,10].includes(i)?'':directory(c,i)).join('')}<section class="topic"><h3><a href="#quiz" class="chapter direct"><span class="badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2.2M12 16v2"/></svg></span><strong>Ägypten-Quiz</strong></a></h3></section></div><footer>${pdf}<p id="status" class="muted"></p></footer></section>`
+else if(home)main.innerHTML=(category?'<div class="wrap returnHome">'+returnBar('start')+'</div>':'')+`<section class="hero"><div class="wrap"><div class="eyebrow">Ägypten &nbsp;·&nbsp; Januar 2027</div><h1>Kairo</h1><p>Für Mama und Papa</p></div></section><section class="wrap"><div class="line"><h2>Kapitel</h2><a class="muted" href="#34-6">${icon('LifeBuoy',19)} Hilfe im Notfall</a></div><div class="grid directory" id="topics">${hotelLink}${todayLink}${chapters.map((c,i)=>i===2?directory(['Mobil in Kairo'],2).replace('href="#10"','href="#mobil"'):[3,4,5,8,9,10].includes(i)?'':directory(c,i)).join('')}<section class="topic"><h3><a href="#quiz" class="chapter direct"><span class="badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2.2M12 16v2"/></svg></span><strong>Ägypten-Quiz</strong></a></h3></section></div><footer>${pdf}<p id="status" class="muted"></p></footer></section>`
 else if(saved)main.innerHTML='<div class="wrap reader"><h1>Gemerkt</h1><div class="grid">'+(state.saved.filter(j=>pages[j]&&![34,35,36,37].includes(Number(j))).map(result).join('')||'<p>Tippt in einem Abschnitt auf „Merken“, um ihn hier wiederzufinden.</p><a class="call" href="#start">Zu den Kapiteln</a>')+'</div></div>'
 
 else if(aiOrder.includes(n)){main.innerHTML=aiLesson(n,jump);bookmark(n)}
